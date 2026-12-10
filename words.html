@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word &amp; Character Counter with Reading Time (Free) — QuickTools Lab</title>
+<meta name="description" content="Free word and character counter that also shows sentences, paragraphs, reading time and speaking time. Paste your text and get live counts — nothing leaves your browser.">
+<link rel="canonical" href="https://geuni87.github.io/quicktools-lab/words.html">
+<meta name="theme-color" content="#4f46e5">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickTools Lab">
+<meta property="og:url" content="https://geuni87.github.io/quicktools-lab/words.html">
+<meta property="og:title" content="Word &amp; Character Counter with Reading Time — Free Online Tool">
+<meta property="og:description" content="Count words, characters, sentences and paragraphs, and see reading time as you type. Free, no sign-up.">
+<meta property="og:image" content="https://geuni87.github.io/quicktools-lab/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Word & Character Counter with Reading Time — QuickTools Lab",
+  "url": "https://geuni87.github.io/quicktools-lab/words.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Count words, characters, sentences and paragraphs, estimate reading and speaking time, and see the most frequent words in any text. Runs entirely in the browser.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Word count",
+    "Character count with and without spaces",
+    "Sentence and paragraph count",
+    "Reading time at 225 words per minute",
+    "Speaking time at 130 words per minute",
+    "Top keyword frequency"
+  ],
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many words is a one-minute speech?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Around 130 words at a comfortable pace of 130 words per minute, which is why a five-minute talk is usually about 650 words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to read 1000 words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 4 minutes 27 seconds for an average adult reading silently at roughly 225 words per minute."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The counter runs in JavaScript inside your browser, so the text you paste is never sent to a server or saved."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#counter">Skip to the counter</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="QuickTools Lab home">
+      <span class="brand-mark" aria-hidden="true">%</span>
+      <span class="brand-name">QuickTools<span class="lab">Lab</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Calculators</a>
+      <a href="words.html">Word Counter</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free · No sign-up · Live counts</p>
+      <h1>Word &amp; Character Counter</h1>
+      <p class="lede">Paste a draft and see words, characters, sentences, paragraphs, reading time and speaking time as you type. Handy for essays, LinkedIn posts, transcripts and speech scripts.</p>
+    </div>
+  </section>
+
+  <section id="counter" class="wrap tools" aria-label="Word counter">
+    <article class="card counter-card" data-tool="words">
+      <div class="card-head">
+        <h2>Your text</h2>
+        <p class="card-sub">Type or paste below. Nothing is uploaded or stored.</p>
+      </div>
+
+      <label for="text" class="visually-hidden">Text to count</label>
+      <textarea id="text" placeholder="Paste or type your text here…" spellcheck="false"></textarea>
+
+      <div class="field-grid">
+        <div class="stat"><span class="stat-label">Words</span><span class="stat-value" id="s-words">0</span></div>
+        <div class="stat"><span class="stat-label">Characters</span><span class="stat-value" id="s-chars">0</span></div>
+        <div class="stat"><span class="stat-label">No spaces</span><span class="stat-value" id="s-nospace">0</span></div>
+        <div class="stat"><span class="stat-label">Sentences</span><span class="stat-value" id="s-sentences">0</span></div>
+        <div class="stat"><span class="stat-label">Paragraphs</span><span class="stat-value" id="s-paragraphs">0</span></div>
+        <div class="stat"><span class="stat-label">Reading time</span><span class="stat-value" id="s-reading">0 sec</span></div>
+        <div class="stat"><span class="stat-label">Speaking time</span><span class="stat-value" id="s-speaking">0 sec</span></div>
+        <div class="stat"><span class="stat-label">Avg word length</span><span class="stat-value" id="s-avg">0</span></div>
+      </div>
+
+      <div class="pill-row" aria-hidden="true">
+        <span class="pill">Reading: 225 wpm</span>
+        <span class="pill">Speaking: 130 wpm</span>
+        <span class="pill">Characters counted as typed</span>
+      </div>
+
+      <h3 class="card-sub" style="margin:1.2rem 0 .2rem;font-weight:650;color:var(--ink-soft)">Most frequent words</h3>
+      <ul class="keywords" id="keywords"><li>Start typing…</li></ul>
+
+      <div class="card-actions">
+        <button type="button" class="btn btn-ghost" id="copy-words">Copy summary</button>
+        <button type="button" class="btn btn-ghost" id="clear-text">Clear</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap prose">
+    <h2>How the counts are worked out</h2>
+    <ol class="steps">
+      <li><strong>Words</strong> are separated by spaces, tabs or line breaks, so “don't” counts as one word and a stray double space does not add one.</li>
+      <li><strong>Characters</strong> counts every letter, digit, space and line break exactly as typed; “No spaces” leaves spaces and line breaks out — that is the number many forms and social platforms enforce.</li>
+      <li><strong>Reading time</strong> uses 225 words per minute, the usual silent-reading speed for adults. <strong>Speaking time</strong> uses 130 words per minute, a comfortable presentation pace.</li>
+      <li><strong>Most frequent words</strong> ignores common filler words such as “the”, “and” or “of”, so the list shows words your text actually leans on.</li>
+    </ol>
+
+    <h2>Word limits worth knowing</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Where</th><th scope="col">Limit</th><th scope="col">Reading time at 225 wpm</th></tr></thead>
+        <tbody>
+          <tr><td>X / Twitter post</td><td>280 characters</td><td>under 5 seconds</td></tr>
+          <tr><td>Meta description for Google</td><td>about 155 characters</td><td>under 5 seconds</td></tr>
+          <tr><td>LinkedIn post</td><td>3,000 characters</td><td>about 20 seconds</td></tr>
+          <tr><td>College essay (common)</td><td>650 words</td><td>about 2 min 53 sec</td></tr>
+          <tr><td>Five-minute talk</td><td>about 650 words</td><td>—</td></tr>
+          <tr><td>Blog post that ranks well</td><td>1,000–2,000 words</td><td>4 min 27 sec – 8 min 53 sec</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Limits are the platforms' own and change from time to time; the character counter above is the reliable check.</p>
+
+    <h2>Frequently asked questions</h2>
+    <details open>
+      <summary>How many words is a one-minute speech?</summary>
+      <p>Around 130 words at a comfortable pace of 130 words per minute, so a five-minute talk is usually about 650 words.</p>
+    </details>
+    <details>
+      <summary>How long does it take to read 1000 words?</summary>
+      <p>About 4 minutes 27 seconds for an average adult reading silently at roughly 225 words per minute.</p>
+    </details>
+    <details>
+      <summary>Is my text uploaded anywhere?</summary>
+      <p>No. The counter runs in JavaScript inside your browser, so the text you paste never leaves your device and is not saved anywhere.</p>
+    </details>
+
+    <h2>More free tools</h2>
+    <p>Need the numbers side? Try the <a href="./">percentage, discount and margin calculator</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <span class="brand-name small">QuickTools<span class="lab">Lab</span></span>
+      <p class="muted">Small, fast tools for everyday numbers. Free to use.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="./">Calculators</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="muted small">© <span id="year">2026</span> QuickTools Lab</p>
+  </div>
+</footer>
+
+<script src="words.js" defer></script>
+</body>
+</html>

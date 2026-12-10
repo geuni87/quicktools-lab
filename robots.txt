@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://geuni87.github.io/quicktools-lab/sitemap.xml
