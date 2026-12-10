@@ -12,15 +12,27 @@
     return isFinite(n) ? n : null;
   }
 
+  function group(numStr) {
+    var parts = String(numStr).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
   function fmt(n, digits) {
     if (n === null || n === undefined || !isFinite(n)) return '—';
     var d = typeof digits === 'number' ? digits : 2;
-    return n.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+    var rounded = Number(n.toFixed(d));
+    if (rounded === 0) rounded = 0;
+    var s = rounded.toFixed(d);
+    if (d > 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return group(s);
   }
 
   function money(n) {
     if (n === null || n === undefined || !isFinite(n)) return '—';
-    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var rounded = Number(n.toFixed(2));
+    if (rounded === 0) rounded = 0;
+    return '$' + group(rounded.toFixed(2));
   }
 
   function pct(n, digits) {
