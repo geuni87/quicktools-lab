@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Percentages, discounts, margins and tips — instant, free, no sign-up.">
 <meta name="twitter:image" content="https://geuni87.github.io/quicktools-lab/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%25%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,30 +138,27 @@
       </div>
 
       <div class="row">
-        <span class="line-label">What is
-          <input type="number" inputmode="decimal" step="any" id="p-a" aria-label="Percentage" placeholder="15"> %
-          of
-          <input type="number" inputmode="decimal" step="any" id="p-b" aria-label="Number" placeholder="200"> ?
+        <span class="line-label">
+          <span class="seg">What is <input type="number" inputmode="decimal" step="any" id="p-a" aria-label="Percentage" placeholder="15"></span>
+          <span class="seg">% of <input type="number" inputmode="decimal" step="any" id="p-b" aria-label="Number" placeholder="200"> ?</span>
         </span>
-        <output class="inline-result" id="p-r1" aria-live="polite">—</output>
+        <output class="inline-result" id="p-r1" aria-live="polite"></output>
       </div>
 
       <div class="row">
         <span class="line-label">
-          <input type="number" inputmode="decimal" step="any" id="p-c" aria-label="Part" placeholder="30">
-          is what percent of
-          <input type="number" inputmode="decimal" step="any" id="p-d" aria-label="Whole" placeholder="200"> ?
+          <span class="seg"><input type="number" inputmode="decimal" step="any" id="p-c" aria-label="Part" placeholder="30"> is</span>
+          <span class="seg">what percent of <input type="number" inputmode="decimal" step="any" id="p-d" aria-label="Whole" placeholder="200"> ?</span>
         </span>
-        <output class="inline-result" id="p-r2" aria-live="polite">—</output>
+        <output class="inline-result" id="p-r2" aria-live="polite"></output>
       </div>
 
       <div class="row">
-        <span class="line-label">Change from
-          <input type="number" inputmode="decimal" step="any" id="p-e" aria-label="Starting value" placeholder="200">
-          to
-          <input type="number" inputmode="decimal" step="any" id="p-f" aria-label="Ending value" placeholder="250">
+        <span class="line-label">
+          <span class="seg">Change from <input type="number" inputmode="decimal" step="any" id="p-e" aria-label="Starting value" placeholder="200"></span>
+          <span class="seg">to <input type="number" inputmode="decimal" step="any" id="p-f" aria-label="Ending value" placeholder="250"></span>
         </span>
-        <output class="inline-result" id="p-r3" aria-live="polite">—</output>
+        <output class="inline-result" id="p-r3" aria-live="polite"></output>
       </div>
 
       <div class="card-actions">
@@ -370,6 +367,6 @@
   </div>
 </footer>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=20261210" defer></script>
 </body>
 </html>

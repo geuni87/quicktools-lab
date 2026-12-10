@@ -52,7 +52,7 @@ check("250 -> 200", gett("p-r3"), "-20%  decrease")
 setv("p-d", 0); setv("p-c", 5); run("percent")
 check("divide by zero", gett("p-r2"), "Cannot divide by zero")
 setv("p-a", ""); run("percent")
-check("empty input -> dash", gett("p-r1"), "—")
+check("empty input -> blank", gett("p-r1"), "")
 
 # ---- discount
 setv("d-price", 100); setv("d-rate", 15); setv("d-sale", 68); setv("d-taken", 15)

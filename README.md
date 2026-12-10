@@ -38,11 +38,17 @@ og-image.png    social sharing image (1200×630)
 
 ## Deploying changes
 
-Changes are published by pushing to the `main` branch — GitHub Pages serves the repository root.
+GitHub Pages serves this repository from the **`gh-pages` branch**, so a change only goes live after it reaches that branch:
 
 ```bash
-git add -A && git commit -m "Describe the change" && git push
+git add -A && git commit -m "Describe the change"
+git push origin main
+git push origin main:gh-pages   # publish
 ```
+
+If you would rather serve from `main` directly, open **Settings → Pages → Source** and choose **Deploy from a branch → `main` / `(root)`**; after that, `git push` alone is enough.
+
+Stylesheet and script URLs carry a version query (`styles.css?v=3`, `app.js?v=20261210`). Bump it when you change those files, otherwise returning visitors may keep an older cached copy for a few minutes.
 
 ## Adding a new tool
 

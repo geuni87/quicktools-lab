@@ -107,6 +107,11 @@ h1 {
   display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
   font-size: .94rem; color: var(--ink-soft);
 }
+.seg {
+  display: inline-flex; align-items: center; gap: .3rem;
+  white-space: nowrap;
+}
+.seg input[type="number"] { width: 5.5rem; }
 .inline-result {
   display: block; margin-top: .3rem; padding-left: .1rem;
   font-variant-numeric: tabular-nums;
@@ -129,6 +134,12 @@ input[type="number"]:focus, textarea:focus {
   background: #fff;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, .14);
 }
+input[type="number"] {
+  appearance: textfield; -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
 input::placeholder { color: #a6abbd; }
 
 .field-grid { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -249,6 +260,8 @@ details p { margin: .1rem 0 .4rem 1.1rem; font-size: .93rem; }
   .site-nav a:first-child { display: none; }
   .card { padding: 1.1rem 1rem .95rem; border-radius: 16px; }
   .field-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg input[type="number"] { width: 4.4rem; }
+  .line-label { font-size: .9rem; gap: .3rem; }
   .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
   .stat { padding: .5rem .55rem; }
   .stat-value { font-size: .95rem; }

@@ -53,14 +53,14 @@
     var c = getNum($('p-c')), d = getNum($('p-d'));
     var e = getNum($('p-e')), f = getNum($('p-f'));
 
-    var line1 = '—';
+    var line1 = '';
     if (a !== null && b !== null) {
       var r1 = a / 100 * b;
       line1 = fmt(r1) + '  (' + fmt(a) + '% of ' + fmt(b) + ')';
     }
     setText('p-r1', line1);
 
-    var line2 = '—';
+    var line2 = '';
     if (c !== null && d !== null && d !== 0) {
       line2 = pct(c / d * 100) + '  (' + fmt(c) + ' of ' + fmt(d) + ')';
     } else if (d === 0) {
@@ -68,7 +68,7 @@
     }
     setText('p-r2', line2);
 
-    var line3 = '—';
+    var line3 = '';
     if (e !== null && f !== null && e !== 0) {
       var change = (f - e) / e * 100;
       var word = change > 0 ? 'increase' : (change < 0 ? 'decrease' : 'no change');
@@ -78,7 +78,7 @@
     }
     setText('p-r3', line3);
 
-    state.percent = [line1, line2, line3].every(function (x) { return x === '—'; })
+    state.percent = [line1, line2, line3].every(function (x) { return x === ''; })
       ? '' : 'Percentage\n1) ' + line1 + '\n2) ' + line2 + '\n3) ' + line3;
   }
 
