@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>QuickTools Lab</title>
+    <link>https://geuni87.github.io/quicktools-lab/</link>
+    <description>Free browser-based calculators and text tools with instant results — no sign-up, no tracking.</description>
+    <language>en-US</language>
+    <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <atom:link href="https://geuni87.github.io/quicktools-lab/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Percentage, Discount, Margin &amp; Tip Calculator</title>
+      <link>https://geuni87.github.io/quicktools-lab/</link>
+      <guid isPermaLink="true">https://geuni87.github.io/quicktools-lab/</guid>
+      <description>Work out percentages, percentage change, sale prices, profit margins and tips in one page. Results update as you type and copy with one click.</description>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>Word &amp; Character Counter</title>
+      <link>https://geuni87.github.io/quicktools-lab/words.html</link>
+      <guid isPermaLink="true">https://geuni87.github.io/quicktools-lab/words.html</guid>
+      <description>Count words, characters, sentences and paragraphs as you type, with estimated reading time and keyword density.</description>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>
