@@ -105,10 +105,9 @@
       var savedWas = original - sale;
       setText('d-original', money(original));
       setText('d-was', 'The item was ' + money(savedWas) + ' more before the discount');
-      if (state.discount) {
-        state.discount += '\n\nReverse\nSale price: ' + money(sale) + '\nDiscount: ' + pct(taken) +
-          '\nOriginal price: ' + money(original);
-      }
+      var reverse = 'Sale price: ' + money(sale) + '\nDiscount: ' + pct(taken) +
+        '\nOriginal price: ' + money(original);
+      state.discount = state.discount ? state.discount + '\n\nReverse\n' + reverse : 'Discount\n' + reverse;
     } else {
       setText('d-original', taken === 100 ? 'Discount cannot be 100%' : '—');
       setText('d-was', taken === 100 ? 'A 100% discount means the item is free' : 'The item was —');
@@ -146,10 +145,9 @@
         var suggest = cost2 / (1 - target / 100);
         setText('m-suggest', money(suggest));
         setText('m-suggest-note', 'Profit of ' + money(suggest - cost2) + ' on ' + money(cost2) + ' of cost');
-        if (state.margin) {
-          state.margin += '\n\nTarget margin\nCost: ' + money(cost2) + '\nTarget margin: ' + pct(target) +
-            '\nPrice to charge: ' + money(suggest);
-        }
+        var targetText = 'Cost: ' + money(cost2) + '\nTarget margin: ' + pct(target) +
+          '\nPrice to charge: ' + money(suggest);
+        state.margin = state.margin ? state.margin + '\n\nTarget margin\n' + targetText : 'Margin & markup\n' + targetText;
       }
     } else {
       setText('m-suggest', '—');
