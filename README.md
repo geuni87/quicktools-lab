@@ -52,7 +52,7 @@ python3 test_app.py        # percentage, discount, margin, tip (20 checks)
 python3 test_words.py      # word counter (14 checks)
 python3 test_age.py        # age calculator (31 checks)
 python3 test_password.py   # password generator (32 checks)
-python3 test_token_cost.py # AI token cost calculator (103 checks)
+python3 test_token_cost.py # AI token cost calculator (105 checks)
 ./run_tests.sh             # all five, non-zero exit on any failure
 ```
 
