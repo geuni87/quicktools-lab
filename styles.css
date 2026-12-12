@@ -408,6 +408,7 @@ details p { margin: .1rem 0 .4rem 1.1rem; font-size: .93rem; }
   .cost-table tbody tr.best { background: #1c1f34; }
   .cost-table tbody tr.best th, .cost-table tbody tr.best td { border-bottom-color: #2b2f4a; }
   .cost-table .unit { color: #7e869b; }
+  .best-tag { background: #5b54e0; }
   .prov-openai { background: #12261b; color: #6ee7a8; border-color: #1d3d2c; }
   .prov-anthropic { background: #2a1c10; color: #f0b27a; border-color: #4a3220; }
   .prov-google { background: #111d33; color: #8fb6ff; border-color: #23334f; }
