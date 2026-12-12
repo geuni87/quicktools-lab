@@ -12,6 +12,7 @@ Free English web tools that run entirely in the browser — no accounts, nothing
 | [`/words.html`](https://geuni87.github.io/quicktools-lab/words.html) | Word and character counter with sentences, paragraphs, reading time and speaking time |
 | [`/age-calculator.html`](https://geuni87.github.io/quicktools-lab/age-calculator.html) | Exact age in years, months and days, total days lived and a next-birthday countdown |
 | [`/password-generator.html`](https://geuni87.github.io/quicktools-lab/password-generator.html) | Strong random passwords with length, character types and a strength meter in bits |
+| [`/ai-token-cost.html`](https://geuni87.github.io/quicktools-lab/ai-token-cost.html) | AI API token cost calculator — 13 Claude, GPT and Gemini models per request, per day and per 30 days, with prompt caching and Batch discounts |
 | `/privacy.html` | What the site does and does not collect |
 
 ## How it is built
@@ -23,12 +24,14 @@ index.html             the calculators (main landing page)
 words.html             word & character counter
 age-calculator.html    age & birthday countdown
 password-generator.html random password generator
+ai-token-cost.html    AI API token cost calculator (prices read 12 Dec 2026)
 privacy.html           privacy statement (includes the analytics disclosure)
 styles.css             shared stylesheet (responsive 390px+, dark mode)
 app.js                 calculator logic
 words.js               word counter logic
 age.js                 age logic
 password.js            password logic
+token-cost.js          token cost logic and model price table
 sitemap.xml            URLs for search engines
 robots.txt             crawler rules + sitemap location
 rss.xml                feed of tools
@@ -49,7 +52,8 @@ python3 test_app.py        # percentage, discount, margin, tip (20 checks)
 python3 test_words.py      # word counter (14 checks)
 python3 test_age.py        # age calculator (31 checks)
 python3 test_password.py   # password generator (32 checks)
-./run_tests.sh             # all four, non-zero exit on any failure
+python3 test_token_cost.py # AI token cost calculator (103 checks)
+./run_tests.sh             # all five, non-zero exit on any failure
 ```
 
 ## SEO setup

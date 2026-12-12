@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5K8S94QYFR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5K8S94QYFR');
+</script>
+<title>AI API Token Cost Calculator — Claude, GPT &amp; Gemini Prices — QuickTools Lab</title>
+<meta name="description" content="Estimate what AI API calls really cost. Enter input and output tokens and your request volume, apply prompt caching and Batch discounts, and compare Claude, GPT and Gemini models by request, day and month.">
+<link rel="canonical" href="https://geuni87.github.io/quicktools-lab/ai-token-cost.html">
+<link rel="alternate" type="application/rss+xml" title="QuickTools Lab RSS" href="https://geuni87.github.io/quicktools-lab/rss.xml" />
+<meta name="theme-color" content="#4f46e5">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickTools Lab">
+<meta property="og:url" content="https://geuni87.github.io/quicktools-lab/ai-token-cost.html">
+<meta property="og:title" content="AI API Token Cost Calculator — Claude, GPT &amp; Gemini Prices">
+<meta property="og:description" content="Turn tokens into dollars: enter your prompt size and request volume and compare 13 Claude, GPT and Gemini models per request, per day and per 30 days — caching and Batch discounts included.">
+<meta property="og:image" content="https://geuni87.github.io/quicktools-lab/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI API Token Cost Calculator — Claude, GPT &amp; Gemini Prices">
+<meta name="twitter:description" content="See what 1,000 requests a day cost on Claude, GPT and Gemini — with prompt caching and Batch discounts. Free, in your browser.">
+<meta name="twitter:image" content="https://geuni87.github.io/quicktools-lab/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI API Token Cost Calculator — QuickTools Lab",
+  "url": "https://geuni87.github.io/quicktools-lab/ai-token-cost.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Estimate the cost of AI API calls in USD. Enter input and output tokens per request and a daily or monthly request volume, apply prompt caching and Batch API discounts, and compare Claude, GPT and Gemini models per request, per day and per 30 days.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Cost per request, per day and per 30 days for 13 models",
+    "OpenAI GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna",
+    "Anthropic Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5",
+    "Google Gemini 4 Carbon, 4 Neon, 4 Hydrogen, 3.8 Flash and 3.5 Flash-Lite",
+    "Prompt caching with a cached-share slider",
+    "Batch API discount toggle",
+    "Token estimate from pasted text",
+    "Cheapest model highlighted automatically"
+  ],
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many tokens is my text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For ordinary English prose, plan on about four characters per token, so 1,000 words (roughly 6,000 characters) is about 1,500 tokens. Korean, Chinese and Japanese text runs closer to one token per character. Claude 4.7 and newer models use a tokenizer that produces around 30% more tokens for the same text, so treat any character-based estimate as a guide and use the provider's token counting endpoint for a bill you can rely on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does prompt caching always save money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A cache write costs more than normal input — 1.25 times for a 5-minute cache and 2 times for a 1-hour cache on Claude, and similar write premiums on OpenAI and Gemini — so caching pays off only when the same prefix is read again. This calculator applies the cache-read rate to the share of input you mark as cached, which is the steady-state cost once a prompt is being reused."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Batch toggle change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Batch APIs bill asynchronous jobs at about half the standard rate: OpenAI Batch, Anthropic Message Batches and the Gemini Batch API. Use it for work that can wait hours rather than seconds — bulk classification, backfills, overnight report generation. Interactive endpoints do not receive that discount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my invoice different from this estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four common reasons: reasoning or thinking tokens are billed as output and can outweigh the visible answer; some models charge more above a long-context threshold (Gemini 3.1 Pro above 200,000 tokens, for example); built-in tools are billed separately, such as OpenAI web search at $10 per 1,000 calls; and cache writes, context storage and taxes are not part of a token-only sum."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the prices current, and is my text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prices are the providers' published list prices in USD per million tokens, read from their own pricing pages on 12 December 2026, and they change often — check the links on this page before you commit to a budget. The calculator itself runs entirely in your browser: no prompt, token count or estimate is sent anywhere."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "QuickTools Lab", "item": "https://geuni87.github.io/quicktools-lab/" },
+    { "@type": "ListItem", "position": 2, "name": "AI API Token Cost Calculator", "item": "https://geuni87.github.io/quicktools-lab/ai-token-cost.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="QuickTools Lab home">
+      <span class="brand-mark" aria-hidden="true">%</span>
+      <span class="brand-name">QuickTools<span class="lab">Lab</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Calculators</a>
+      <a href="words.html">Word<span class="lg"> Counter</span></a>
+      <a href="age-calculator.html">Age<span class="lg"> Calculator</span></a>
+      <a href="password-generator.html">Password<span class="lg"> Generator</span></a>
+      <a href="ai-token-cost.html">Token<span class="lg"> Cost</span></a>
+      <a class="optional" href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free · No sign-up · Nothing uploaded</p>
+      <h1>AI API Token Cost Calculator</h1>
+      <p class="lede">Turn tokens into dollars. Paste a prompt or type your token counts, say how many requests you run, and see what each Claude, GPT and Gemini model would charge per request, per day and per month — with prompt caching and Batch discounts applied.</p>
+      <div class="chips" aria-hidden="true">
+        <span class="chip">13 models, live prices</span>
+        <span class="chip">Cache &amp; Batch discounts</span>
+        <span class="chip">Cheapest model highlighted</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="wrap tools" aria-label="Token cost calculator">
+    <article class="card wide">
+      <div class="card-head">
+        <h2>Your usage</h2>
+        <p class="card-sub">The same workload is priced across every model in the table below.</p>
+      </div>
+
+      <div class="field-grid three">
+        <label class="field">
+          <span>Input tokens per request</span>
+          <input type="number" inputmode="numeric" min="0" step="100" id="tc-input" value="2000">
+        </label>
+        <label class="field">
+          <span>Output tokens per request</span>
+          <input type="number" inputmode="numeric" min="0" step="50" id="tc-output" value="500">
+        </label>
+        <label class="field">
+          <span>Requests</span>
+          <input type="number" inputmode="numeric" min="0" step="100" id="tc-requests" value="1000">
+        </label>
+      </div>
+
+      <div class="seg-row">
+        <span class="seg-label">Requests counted</span>
+        <div class="seg-control" role="radiogroup" aria-label="Request period">
+          <label><input type="radio" name="tc-unit" id="tc-unit-day" value="day" checked><span>per day</span></label>
+          <label><input type="radio" name="tc-unit" id="tc-unit-month" value="month"><span>per month</span></label>
+        </div>
+        <span class="seg-label muted">a month is 30 days</span>
+      </div>
+
+      <div class="pill-row" aria-label="Quick request volumes">
+        <button type="button" class="btn" data-requests="100">100</button>
+        <button type="button" class="btn" data-requests="1000">1,000</button>
+        <button type="button" class="btn" data-requests="10000">10,000</button>
+        <button type="button" class="btn" data-requests="100000">100,000</button>
+      </div>
+
+      <div class="divider"><span>discounts</span></div>
+
+      <div class="check-grid">
+        <label class="check"><input type="checkbox" id="tc-cache-on"> <span>Prompt caching — bill the cached share at the cache-read rate</span></label>
+        <label class="check"><input type="checkbox" id="tc-batch"> <span>Batch API — 50% off work that can wait</span></label>
+      </div>
+
+      <label class="field cache-share">
+        <span>Cached share of each prompt (%)</span>
+        <input type="number" inputmode="numeric" min="0" max="100" step="5" id="tc-cache-share" value="80" disabled>
+      </label>
+
+      <div class="divider"><span>or estimate tokens from pasted text</span></div>
+
+      <div class="sample-box">
+        <label class="visually-hidden" for="tc-sample">Text to estimate</label>
+        <textarea id="tc-sample" placeholder="Paste a prompt, a blog post, a support thread…"></textarea>
+        <p class="sub" id="tc-sample-count">Paste a prompt, an article or a whole message thread.</p>
+        <div class="card-actions">
+          <button type="button" class="btn" id="tc-use-input">Use as input</button>
+          <button type="button" class="btn" id="tc-use-output">Use as output</button>
+          <button type="button" class="btn btn-ghost" id="tc-reset">Reset</button>
+        </div>
+      </div>
+      <p class="note">English text averages about four characters per token; Korean, Chinese and Japanese text runs close to one token per character. Claude 4.7 and newer models tokenize the same text into roughly 30% more tokens.</p>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head">
+        <h2>What it costs at your volume</h2>
+        <p class="card-sub">Provider list prices, one workload, thirteen models. The cheapest is marked for you.</p>
+      </div>
+
+      <div class="result-box">
+        <div class="big" id="tc-best-month">—</div>
+        <div class="big-label">Cheapest 30-day cost · <span id="tc-best-name">Waiting for your usage</span></div>
+        <p class="sub" id="tc-best-note">Enter how many tokens go in and out and how many requests you make.</p>
+        <p class="sub">Cheapest against priciest per month: <strong id="tc-spread">—</strong></p>
+      </div>
+
+      <div class="stat-grid four">
+        <div class="stat"><span class="stat-label">Tokens / month</span><span class="stat-value" id="tc-tokens-month">—</span></div>
+        <div class="stat"><span class="stat-label">Input / month</span><span class="stat-value" id="tc-input-month">—</span></div>
+        <div class="stat"><span class="stat-label">Output / month</span><span class="stat-value" id="tc-output-month">—</span></div>
+        <div class="stat"><span class="stat-label">Requests / month</span><span class="stat-value" id="tc-requests-month">—</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cost-table">
+          <caption class="visually-hidden">Estimated cost of the same workload on thirteen AI API models, in US dollars</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="num">Input<br><span class="unit">per 1M</span></th>
+              <th scope="col" class="num">Cached in<br><span class="unit">per 1M</span></th>
+              <th scope="col" class="num">Output<br><span class="unit">per 1M</span></th>
+              <th scope="col" class="num">Per request</th>
+              <th scope="col" class="num">Per day</th>
+              <th scope="col" class="num">Per 30 days</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-gpt-6.3-astra" data-model="gpt-6.3-astra">
+              <th scope="row">
+                <span class="model-name">GPT-6.3 Astra<span class="best-tag" id="tag-gpt-6.3-astra"></span></span>
+                <span class="model-id">gpt-6.3-astra</span>
+                <span class="prov prov-openai">OpenAI</span>
+              </th>
+              <td class="num">$8.00</td>
+              <td class="num">$0.40</td>
+              <td class="num">$40.00</td>
+              <td class="num" id="c-gpt-6.3-astra-req">—</td>
+              <td class="num" id="c-gpt-6.3-astra-day">—</td>
+              <td class="num" id="c-gpt-6.3-astra-mon">—</td>
+            </tr>
+            <tr id="row-gpt-6.2-sol" data-model="gpt-6.2-sol">
+              <th scope="row">
+                <span class="model-name">GPT-6.2 Sol<span class="best-tag" id="tag-gpt-6.2-sol"></span></span>
+                <span class="model-id">gpt-6.2-sol</span>
+                <span class="prov prov-openai">OpenAI</span>
+              </th>
+              <td class="num">$2.00</td>
+              <td class="num">$0.10</td>
+              <td class="num">$10.00</td>
+              <td class="num" id="c-gpt-6.2-sol-req">—</td>
+              <td class="num" id="c-gpt-6.2-sol-day">—</td>
+              <td class="num" id="c-gpt-6.2-sol-mon">—</td>
+            </tr>
+            <tr id="row-gpt-6.1-terra" data-model="gpt-6.1-terra">
+              <th scope="row">
+                <span class="model-name">GPT-6.1 Terra<span class="best-tag" id="tag-gpt-6.1-terra"></span></span>
+                <span class="model-id">gpt-6.1-terra</span>
+                <span class="prov prov-openai">OpenAI</span>
+              </th>
+              <td class="num">$1.00</td>
+              <td class="num">$0.05</td>
+              <td class="num">$5.00</td>
+              <td class="num" id="c-gpt-6.1-terra-req">—</td>
+              <td class="num" id="c-gpt-6.1-terra-day">—</td>
+              <td class="num" id="c-gpt-6.1-terra-mon">—</td>
+            </tr>
+            <tr id="row-gpt-6-luna" data-model="gpt-6-luna">
+              <th scope="row">
+                <span class="model-name">GPT-6 Luna<span class="best-tag" id="tag-gpt-6-luna"></span></span>
+                <span class="model-id">gpt-6-luna</span>
+                <span class="prov prov-openai">OpenAI</span>
+              </th>
+              <td class="num">$0.10</td>
+              <td class="num">$0.01</td>
+              <td class="num">$0.50</td>
+              <td class="num" id="c-gpt-6-luna-req">—</td>
+              <td class="num" id="c-gpt-6-luna-day">—</td>
+              <td class="num" id="c-gpt-6-luna-mon">—</td>
+            </tr>
+            <tr id="row-claude-fable-5.2" data-model="claude-fable-5.2">
+              <th scope="row">
+                <span class="model-name">Claude Fable 5.2<span class="best-tag" id="tag-claude-fable-5.2"></span></span>
+                <span class="model-id">claude-fable-5.2</span>
+                <span class="prov prov-anthropic">Anthropic</span>
+              </th>
+              <td class="num">$8.00</td>
+              <td class="num">$0.20</td>
+              <td class="num">$40.00</td>
+              <td class="num" id="c-claude-fable-5.2-req">—</td>
+              <td class="num" id="c-claude-fable-5.2-day">—</td>
+              <td class="num" id="c-claude-fable-5.2-mon">—</td>
+            </tr>
+            <tr id="row-claude-opus-5.5" data-model="claude-opus-5.5">
+              <th scope="row">
+                <span class="model-name">Claude Opus 5.5<span class="best-tag" id="tag-claude-opus-5.5"></span></span>
+                <span class="model-id">claude-opus-5.5</span>
+                <span class="prov prov-anthropic">Anthropic</span>
+              </th>
+              <td class="num">$4.00</td>
+              <td class="num">$0.20</td>
+              <td class="num">$20.00</td>
+              <td class="num" id="c-claude-opus-5.5-req">—</td>
+              <td class="num" id="c-claude-opus-5.5-day">—</td>
+              <td class="num" id="c-claude-opus-5.5-mon">—</td>
+            </tr>
+            <tr id="row-claude-sonnet-5.5" data-model="claude-sonnet-5.5">
+              <th scope="row">
+                <span class="model-name">Claude Sonnet 5.5<span class="best-tag" id="tag-claude-sonnet-5.5"></span></span>
+                <span class="model-id">claude-sonnet-5.5</span>
+                <span class="prov prov-anthropic">Anthropic</span>
+              </th>
+              <td class="num">$2.00</td>
+              <td class="num">$0.10</td>
+              <td class="num">$10.00</td>
+              <td class="num" id="c-claude-sonnet-5.5-req">—</td>
+              <td class="num" id="c-claude-sonnet-5.5-day">—</td>
+              <td class="num" id="c-claude-sonnet-5.5-mon">—</td>
+            </tr>
+            <tr id="row-claude-haiku-5.5" data-model="claude-haiku-5.5">
+              <th scope="row">
+                <span class="model-name">Claude Haiku 5.5<sup>1</sup><span class="best-tag" id="tag-claude-haiku-5.5"></span></span>
+                <span class="model-id">claude-haiku-5.5</span>
+                <span class="prov prov-anthropic">Anthropic</span>
+              </th>
+              <td class="num">$0.10</td>
+              <td class="num">$0.01</td>
+              <td class="num">$0.50</td>
+              <td class="num" id="c-claude-haiku-5.5-req">—</td>
+              <td class="num" id="c-claude-haiku-5.5-day">—</td>
+              <td class="num" id="c-claude-haiku-5.5-mon">—</td>
+            </tr>
+            <tr id="row-gemini-4-carbon" data-model="gemini-4-carbon">
+              <th scope="row">
+                <span class="model-name">Gemini 4 Carbon<span class="best-tag" id="tag-gemini-4-carbon"></span></span>
+                <span class="model-id">gemini-4-carbon</span>
+                <span class="prov prov-google">Google</span>
+              </th>
+              <td class="num">$4.00</td>
+              <td class="num">$0.20</td>
+              <td class="num">$20.00</td>
+              <td class="num" id="c-gemini-4-carbon-req">—</td>
+              <td class="num" id="c-gemini-4-carbon-day">—</td>
+              <td class="num" id="c-gemini-4-carbon-mon">—</td>
+            </tr>
+            <tr id="row-gemini-4-neon" data-model="gemini-4-neon">
+              <th scope="row">
+                <span class="model-name">Gemini 4 Neon<span class="best-tag" id="tag-gemini-4-neon"></span></span>
+                <span class="model-id">gemini-4-neon</span>
+                <span class="prov prov-google">Google</span>
+              </th>
+              <td class="num">$3.00</td>
+              <td class="num">$0.15</td>
+              <td class="num">$15.00</td>
+              <td class="num" id="c-gemini-4-neon-req">—</td>
+              <td class="num" id="c-gemini-4-neon-day">—</td>
+              <td class="num" id="c-gemini-4-neon-mon">—</td>
+            </tr>
+            <tr id="row-gemini-4-hydrogen" data-model="gemini-4-hydrogen">
+              <th scope="row">
+                <span class="model-name">Gemini 4 Hydrogen<span class="best-tag" id="tag-gemini-4-hydrogen"></span></span>
+                <span class="model-id">gemini-4-hydrogen</span>
+                <span class="prov prov-google">Google</span>
+              </th>
+              <td class="num">$1.50</td>
+              <td class="num">$0.075</td>
+              <td class="num">$7.50</td>
+              <td class="num" id="c-gemini-4-hydrogen-req">—</td>
+              <td class="num" id="c-gemini-4-hydrogen-day">—</td>
+              <td class="num" id="c-gemini-4-hydrogen-mon">—</td>
+            </tr>
+            <tr id="row-gemini-3.8-flash" data-model="gemini-3.8-flash">
+              <th scope="row">
+                <span class="model-name">Gemini 3.8 Flash<sup>2</sup><span class="best-tag" id="tag-gemini-3.8-flash"></span></span>
+                <span class="model-id">gemini-3.8-flash</span>
+                <span class="prov prov-google">Google</span>
+              </th>
+              <td class="num">$0.75</td>
+              <td class="num">$0.075</td>
+              <td class="num">$3.75</td>
+              <td class="num" id="c-gemini-3.8-flash-req">—</td>
+              <td class="num" id="c-gemini-3.8-flash-day">—</td>
+              <td class="num" id="c-gemini-3.8-flash-mon">—</td>
+            </tr>
+            <tr id="row-gemini-3.5-flash-lite" data-model="gemini-3.5-flash-lite">
+              <th scope="row">
+                <span class="model-name">Gemini 3.5 Flash-Lite<span class="best-tag" id="tag-gemini-3.5-flash-lite"></span></span>
+                <span class="model-id">gemini-3.5-flash-lite</span>
+                <span class="prov prov-google">Google</span>
+              </th>
+              <td class="num">$0.30</td>
+              <td class="num">$0.03</td>
+              <td class="num">$2.50</td>
+              <td class="num" id="c-gemini-3.5-flash-lite-req">—</td>
+              <td class="num" id="c-gemini-3.5-flash-lite-day">—</td>
+              <td class="num" id="c-gemini-3.5-flash-lite-mon">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note scroll-hint">Swipe the table sideways to see every column.</p>
+
+      <p class="note">Pricing last checked: 12 December 2026, from the providers' own pricing pages — verify there before committing to a budget. Prices are USD per 1,000,000 tokens at the standard tier, and assume every request carries the same prompt and answer. <sup>1</sup>&nbsp;Claude Haiku 5.5 charges $0.50 input and $2.50 output per million for prompts over 100,000 tokens. <sup>2</sup>&nbsp;Gemini 3.8 Flash is at promotional rates through 31 December 2026; it doubles to $1.50 input, $0.15 cached and $7.50 output on 1 January 2027.</p>
+
+      <div class="card-actions">
+        <button type="button" class="btn" id="tc-copy">Copy estimate</button>
+      </div>
+      <p class="visually-hidden" id="tc-summary" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <section class="wrap prose">
+    <h2 id="how-to-use">How to use the calculator</h2>
+    <ol class="steps">
+      <li><strong>Describe one request.</strong> Put the tokens you send in <em>Input tokens</em> — system prompt, examples, the user's message — and the length of the answer you expect in <em>Output tokens</em>. If you only know the words, paste the text below: about four characters make a token in English.</li>
+      <li><strong>Set the volume.</strong> Enter how many requests you make, then say whether that is per day or per month. The quick buttons jump to 100, 1,000, 10,000 or 100,000 a day.</li>
+      <li><strong>Add the discounts you actually get.</strong> Tick prompt caching and give the share of each prompt that repeats — the same instructions and documents on every call is often 70–90%. Tick Batch if the work can wait for a next-day result.</li>
+      <li><strong>Read the table.</strong> Per request, per day and per 30 days for every model. Rows within a fraction of a cent of each other are all marked cheapest, because list prices genuinely tie — GPT-6 Luna and Claude Haiku 5.5 are both $0.10 and $0.50 per million.</li>
+    </ol>
+
+    <h2 id="formula">How the estimate is worked out</h2>
+    <p>Every figure is list price multiplied by the number of millions of tokens, with the cached share billed at the cache-read rate and the Batch toggle halving the result. This is the arithmetic for one request of 2,000 input and 500 output tokens on GPT-6.1 Terra ($1.00 in, $0.05 cached, $5.00 out):</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Step</th><th scope="col">Formula</th><th scope="col">Worked example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Input cost</td><td>input tokens ÷ 1M × input price</td><td>2,000 ÷ 1M × $1.00 = <strong>$0.002</strong></td></tr>
+          <tr><td>Cached input</td><td>cached tokens ÷ 1M × cache rate, the rest at full price</td><td>1,600 at $0.05 + 400 at $1.00 = <strong>$0.00048</strong></td></tr>
+          <tr><td>Output cost</td><td>output tokens ÷ 1M × output price</td><td>500 ÷ 1M × $5.00 = <strong>$0.0025</strong></td></tr>
+          <tr><td>Per request</td><td>input + output</td><td>$0.00048 + $0.0025 = <strong>$0.00298</strong></td></tr>
+          <tr><td>Per day</td><td>per request × requests per day</td><td>$0.00298 × 1,000 = <strong>$2.98</strong></td></tr>
+          <tr><td>Per month</td><td>per day × 30</td><td>$2.98 × 30 = <strong>$89.40</strong></td></tr>
+          <tr><td>With Batch</td><td>per month × 0.5</td><td>$89.40 × 0.5 = <strong>$44.70</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Without caching the same workload costs $0.0045 a request and $135 a month — which is why the cached share matters more than the model choice at high volume. Caching only pays back after the first write: a cache write is billed above the input rate (1.25× for 5 minutes and 2× for an hour on Claude), so a prompt read once is cheaper uncached.</p>
+
+    <h2 id="cheaper">Four ways to cut an AI API bill</h2>
+    <ul class="steps">
+      <li><strong>Move the model, not the product.</strong> Send routing, extraction and classification to a small model and keep the frontier model for the steps that fail without it. In the table the same workload spans more than 80× from the cheapest to the priciest.</li>
+      <li><strong>Cache the part that repeats.</strong> System prompts, style guides and long documents are the same on every call. Put them first and mark them as cacheable; on Claude a 5-minute cache pays for itself after a single read.</li>
+      <li><strong>Shorten the output.</strong> Output tokens are five to fifteen times the input price on most models, so an answer trimmed from 800 to 300 tokens saves more than rewriting the prompt.</li>
+      <li><strong>Queue what can wait.</strong> Batch work is half price on all three providers. Nightly reports, backfills and bulk tagging belong there, not on an interactive endpoint.</li>
+    </ul>
+
+    <h2 id="sources">Where these prices come from</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Provider</th><th scope="col">Official pricing page</th><th scope="col">Read on</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OpenAI</td><td><a href="https://developers.openai.com/api/docs/pricing" rel="nofollow noopener" target="_blank">developers.openai.com/api/docs/pricing</a></td><td>12 Dec 2026</td></tr>
+          <tr><td>Anthropic</td><td><a href="https://docs.claude.com/en/docs/about-claude/pricing" rel="nofollow noopener" target="_blank">docs.claude.com — Pricing</a></td><td>12 Dec 2026</td></tr>
+          <tr><td>Google</td><td><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener" target="_blank">ai.google.dev/gemini-api/docs/pricing</a></td><td>12 Dec 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Only standard-tier text prices are modelled. Long-context surcharges, priority or fast modes, fine-tuning, tool calls, image and audio tokens, regional-processing uplifts and taxes are outside the estimate. Cache-read rates are shown as the “cached in” column; cache writes and context storage are extra.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <details open>
+      <summary>How many tokens is my text?</summary>
+      <p>For ordinary English prose, plan on about four characters per token, so 1,000 words (roughly 6,000 characters) is about 1,500 tokens. Korean, Chinese and Japanese text runs closer to one token per character. Claude 4.7 and newer models use a tokenizer that produces around 30% more tokens for the same text, so treat any character-based estimate as a guide and use the provider's token counting endpoint for a bill you can rely on.</p>
+    </details>
+    <details>
+      <summary>Does prompt caching always save money?</summary>
+      <p>No. A cache write costs more than normal input — 1.25× for a 5-minute cache and 2× for a 1-hour cache on Claude, with similar write premiums elsewhere — so caching pays off only when the same prefix is read again. This calculator applies the cache-read rate to the share of input you mark as cached, which is the steady-state cost once a prompt is being reused.</p>
+    </details>
+    <details>
+      <summary>What does the Batch toggle change?</summary>
+      <p>Batch APIs bill asynchronous jobs at about half the standard rate: OpenAI Batch, Anthropic Message Batches and the Gemini Batch API. Use it for work that can wait hours rather than seconds — bulk classification, backfills, overnight report generation. Interactive endpoints do not receive that discount.</p>
+    </details>
+    <details>
+      <summary>Why is my invoice different from this estimate?</summary>
+      <p>Four common reasons: reasoning or thinking tokens are billed as output and can outweigh the visible answer; some models charge more above a long-context threshold (Gemini 3.1 Pro above 200,000 tokens, for example); built-in tools are billed separately, such as OpenAI web search at $10 per 1,000 calls; and cache writes, context storage and taxes are not part of a token-only sum.</p>
+    </details>
+    <details>
+      <summary>Are the prices current, and is my text uploaded?</summary>
+      <p>Prices are the providers' published list prices, read from their own pricing pages on 12 December 2026, and they change often — check the links above before you commit to a budget. The calculator runs entirely in your browser: no prompt, token count or estimate is sent anywhere.</p>
+    </details>
+
+    <h2>More free tools</h2>
+    <p>Count the words in a prompt with the <a href="words.html">Word &amp; Character Counter</a>, price everyday money questions with the <a href="./">percentage, discount and margin calculators</a>, work out an exact age with the <a href="age-calculator.html">Age Calculator</a>, or make a strong login with the <a href="password-generator.html">Password Generator</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <span class="brand-name small">QuickTools<span class="lab">Lab</span></span>
+      <p class="muted">Small, fast tools for everyday numbers. Free to use.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="./">Calculators</a>
+      <a href="words.html">Word Counter</a>
+      <a href="age-calculator.html">Age Calculator</a>
+      <a href="password-generator.html">Password Generator</a>
+      <a href="ai-token-cost.html">AI Token Cost</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="muted small">© <span id="year">2026</span> QuickTools Lab</p>
+  </div>
+</footer>
+
+<script src="token-cost.js?v=20261212" defer></script>
+</body>
+</html>

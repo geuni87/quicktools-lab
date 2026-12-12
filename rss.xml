@@ -5,8 +5,15 @@
     <link>https://geuni87.github.io/quicktools-lab/</link>
     <description>Free browser-based calculators and text tools with instant results — no sign-up, nothing uploaded.</description>
     <language>en-US</language>
-    <lastBuildDate>Sat, 12 Dec 2026 20:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 21:00:00 +0900</lastBuildDate>
     <atom:link href="https://geuni87.github.io/quicktools-lab/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI API Token Cost Calculator — Claude, GPT &amp; Gemini Prices</title>
+      <link>https://geuni87.github.io/quicktools-lab/ai-token-cost.html</link>
+      <guid isPermaLink="true">https://geuni87.github.io/quicktools-lab/ai-token-cost.html</guid>
+      <description>Turn tokens into dollars: enter your prompt size and request volume and compare 13 Claude, GPT and Gemini models per request, per day and per 30 days, with prompt caching and Batch discounts applied.</description>
+      <pubDate>Sat, 12 Dec 2026 21:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>Age Calculator — Exact Age &amp; Birthday Countdown</title>
       <link>https://geuni87.github.io/quicktools-lab/age-calculator.html</link>

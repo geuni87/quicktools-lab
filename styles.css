@@ -54,7 +54,7 @@ a:hover { color: var(--accent); }
   backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid rgba(229, 231, 239, .9);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .85rem 0; }
 .brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
 .brand-mark {
   display: grid; place-items: center;
@@ -65,7 +65,7 @@ a:hover { color: var(--accent); }
 .brand-name { font-size: 1.02rem; }
 .brand-name .lab { color: var(--accent); margin-left: .18rem; }
 .brand-name.small { font-size: .95rem; }
-.site-nav { display: flex; gap: 1.1rem; font-size: .93rem; }
+.site-nav { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .93rem; }
 .site-nav a { color: var(--ink-soft); text-decoration: none; }
 .site-nav a:hover { color: var(--accent); }
 
@@ -283,13 +283,62 @@ details p { margin: .1rem 0 .4rem 1.1rem; font-size: .93rem; }
 .tool-link .card-head h2 { color: var(--ink); }
 .tool-link .go { display: inline-block; margin-top: .8rem; font-size: .86rem; font-weight: 650; color: var(--accent-ink); }
 
+/* ---------- AI token cost page ---------- */
+.seg-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .85rem; }
+.seg-label { font-size: .86rem; color: var(--ink-soft); }
+.seg-control {
+  display: inline-flex; gap: 3px; padding: 3px;
+  background: #eef0f7; border: 1px solid var(--line); border-radius: 999px;
+}
+.seg-control label { position: relative; display: inline-flex; cursor: pointer; }
+.seg-control input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg-control span { font-size: .82rem; font-weight: 620; color: var(--muted); padding: .28rem .75rem; border-radius: 999px; }
+.seg-control input:checked + span { background: #fff; color: var(--accent-ink); box-shadow: 0 1px 2px rgba(18, 20, 28, .14); }
+.seg-control input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.cache-share { max-width: 300px; margin-top: .9rem; }
+.cache-share input:disabled { background: #f3f4f9; color: #9aa0b2; cursor: not-allowed; }
+
+.sample-box textarea { width: 100%; min-height: 130px; resize: vertical; line-height: 1.6; padding: .8rem .9rem; }
+.sample-box .card-actions { margin-top: .75rem; }
+
+.cost-table { min-width: 700px; }
+.cost-table th, .cost-table td { padding: .55rem .7rem; }
+.cost-table thead th { vertical-align: bottom; }
+.cost-table .unit { display: block; font-size: .66rem; font-weight: 600; color: #9aa0b2; }
+.cost-table td.num, .cost-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cost-table tbody th {
+  background: transparent; text-align: left; vertical-align: top;
+  text-transform: none; letter-spacing: normal; font-size: .91rem;
+}
+.model-name { font-weight: 650; white-space: nowrap; }
+.model-id { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem; color: var(--muted); }
+.prov {
+  display: inline-block; margin-top: .3rem; padding: .08rem .45rem;
+  font-size: .64rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid transparent; border-radius: 999px;
+}
+.prov-openai { background: #e9f7ef; color: #0d7a45; border-color: #cdebd9; }
+.prov-anthropic { background: #fdf1e6; color: #a35410; border-color: #f4dbc4; }
+.prov-google { background: #eaf1fe; color: #1b52b8; border-color: #cfdffb; }
+.best-tag {
+  display: none; margin-left: .4rem; padding: .1rem .42rem; vertical-align: middle;
+  font-size: .62rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  color: #fff; background: var(--accent); border-radius: 999px;
+}
+.best-tag:not(:empty) { display: inline-block; }
+.cost-table tbody tr.best { background: var(--accent-soft); }
+.cost-table tbody tr.best th, .cost-table tbody tr.best td { border-bottom-color: #dcdefb; }
+.cost-table tbody tr.best .model-name { color: var(--accent-ink); }
+.scroll-hint { display: none; }
+
 /* ---------- footer ---------- */
 .site-footer { margin-top: 3rem; border-top: 1px solid var(--line); background: #fff; }
 .footer-inner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 1.6rem 0;
 }
-.footer-inner nav { display: flex; gap: 1rem; font-size: .88rem; }
+.footer-inner nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .88rem; }
 .footer-inner nav a { color: var(--ink-soft); text-decoration: none; }
 .footer-inner nav a:hover { color: var(--accent); }
 .muted { color: var(--muted); }
@@ -306,7 +355,11 @@ details p { margin: .1rem 0 .4rem 1.1rem; font-size: .93rem; }
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 2rem); }
   .hero { padding: 2.2rem 0 1rem; }
-  .site-nav { gap: .7rem; font-size: .84rem; }
+  .site-nav { gap: .3rem .55rem; font-size: .8rem; }
+  .cost-table { min-width: 620px; }
+  .scroll-hint { display: block; }
+  .seg-row { gap: .45rem; }
+  .seg-control span { padding: .26rem .6rem; font-size: .78rem; }
   .site-nav a:first-child { display: none; }
   .site-nav .lg { display: none; }
   .site-nav a.optional { display: none; }
@@ -349,6 +402,15 @@ details p { margin: .1rem 0 .4rem 1.1rem; font-size: .93rem; }
   .keywords li { border-color: #2b2f4a; }
   .check, .pw-out { background: #11141d; border-color: #2b2f4a; }
   .tool-link:hover { border-color: #3a4152; }
+  .seg-control { background: #11141d; }
+  .seg-control input:checked + span { background: #232838; }
+  .cache-share input:disabled { background: #0c0f16; }
+  .cost-table tbody tr.best { background: #1c1f34; }
+  .cost-table tbody tr.best th, .cost-table tbody tr.best td { border-bottom-color: #2b2f4a; }
+  .cost-table .unit { color: #7e869b; }
+  .prov-openai { background: #12261b; color: #6ee7a8; border-color: #1d3d2c; }
+  .prov-anthropic { background: #2a1c10; color: #f0b27a; border-color: #4a3220; }
+  .prov-google { background: #111d33; color: #8fb6ff; border-color: #23334f; }
   .btn-primary { background: #6a63f5; border-color: #6a63f5; color: #fff; }
   .btn-primary:hover { background: #7b74ff; border-color: #7b74ff; }
 }

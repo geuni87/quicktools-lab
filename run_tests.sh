@@ -4,7 +4,7 @@ set -u
 cd "$(dirname "$0")"
 
 fail=0
-for f in test_app.py test_words.py test_age.py test_password.py; do
+for f in test_app.py test_words.py test_age.py test_password.py test_token_cost.py; do
   printf '\n== %s\n' "$f"
   python3 "$f" | tail -3 || fail=1
   status=${PIPESTATUS[0]:-$?}
