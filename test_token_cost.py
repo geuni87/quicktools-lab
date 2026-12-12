@@ -258,7 +258,7 @@ check("page configures the GA4 id", "gtag('config', 'G-5K8S94QYFR')" in html, Tr
 check("page has one canonical url", len(re.findall(r'rel="canonical"', html)), 1)
 check("canonical points at the tool", 'https://geuni87.github.io/quicktools-lab/ai-token-cost.html' in html, True)
 check("page loads the tool script", 'src="token-cost.js' in html, True)
-check("page loads the shared stylesheet at v5", 'styles.css?v=5' in html, True)
+check("page loads the shared stylesheet at v6", "styles.css?v=6" in html, True)
 row_ids = re.findall(r'<tr id="row-([^"]+)"', html)
 check("a table row for every model", sorted(row_ids), sorted(m["id"] for m in MODELS))
 check("every model links to its cell ids",

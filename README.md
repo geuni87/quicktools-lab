@@ -75,7 +75,7 @@ git push origin main:gh-pages   # publish
 
 If you would rather serve from `main` directly, open **Settings → Pages → Source** and choose **Deploy from a branch → `main` / `(root)`**; after that, `git push` alone is enough.
 
-Stylesheet and script URLs carry a version query (`styles.css?v=4`, `app.js?v=20261210`). Bump it when you change those files, otherwise returning visitors may keep an older cached copy for a few minutes.
+Stylesheet and script URLs carry a version query (`styles.css?v=6`, `app.js?v=20261210`). Bump it when you change those files, otherwise returning visitors may keep an older cached copy for a few minutes.
 
 ## Adding a new tool
 
