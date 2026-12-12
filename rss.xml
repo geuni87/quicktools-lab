@@ -3,10 +3,24 @@
   <channel>
     <title>QuickTools Lab</title>
     <link>https://geuni87.github.io/quicktools-lab/</link>
-    <description>Free browser-based calculators and text tools with instant results — no sign-up, no tracking.</description>
+    <description>Free browser-based calculators and text tools with instant results — no sign-up, nothing uploaded.</description>
     <language>en-US</language>
-    <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 20:30:00 +0900</lastBuildDate>
     <atom:link href="https://geuni87.github.io/quicktools-lab/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Age Calculator — Exact Age &amp; Birthday Countdown</title>
+      <link>https://geuni87.github.io/quicktools-lab/age-calculator.html</link>
+      <guid isPermaLink="true">https://geuni87.github.io/quicktools-lab/age-calculator.html</guid>
+      <description>Your exact age in years, months and days, the total days and hours lived, the weekday you were born on and a countdown to your next birthday.</description>
+      <pubDate>Sat, 12 Dec 2026 20:30:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>Random Password Generator</title>
+      <link>https://geuni87.github.io/quicktools-lab/password-generator.html</link>
+      <guid isPermaLink="true">https://geuni87.github.io/quicktools-lab/password-generator.html</guid>
+      <description>Make a strong random password of any length with the browser's secure random number generator, and see its strength in bits of entropy.</description>
+      <pubDate>Sat, 12 Dec 2026 20:30:00 +0900</pubDate>
+    </item>
     <item>
       <title>Percentage, Discount, Margin &amp; Tip Calculator</title>
       <link>https://geuni87.github.io/quicktools-lab/</link>

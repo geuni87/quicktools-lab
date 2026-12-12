@@ -3,12 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5K8S94QYFR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5K8S94QYFR');
+</script>
 <title>Privacy — QuickTools Lab</title>
-<meta name="description" content="How QuickTools Lab handles your data: no accounts, no cookies, no analytics, and every calculation runs in your own browser.">
+<meta name="description" content="How QuickTools Lab handles your data: no accounts, every tool runs in your browser, and the only visitor measurement is Google Analytics 4 — with how to opt out.">
 <link rel="canonical" href="https://geuni87.github.io/quicktools-lab/privacy.html">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%25%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header class="site-header">
@@ -20,6 +27,8 @@
     <nav class="site-nav" aria-label="Main">
       <a href="./">Calculators</a>
       <a href="words.html">Word Counter</a>
+      <a href="age-calculator.html">Age<span class="lg"> Calculator</span></a>
+      <a href="password-generator.html">Password<span class="lg"> Generator</span></a>
     </nav>
   </div>
 </header>
@@ -28,11 +37,15 @@
   <h1 style="font-size:clamp(1.6rem,3vw,2.2rem)">Privacy</h1>
   <p class="lede" style="max-width:60ch">QuickTools Lab is a set of static pages. There is no account, no login and no database.</p>
 
-  <h2>What is collected</h2>
-  <p>Nothing is collected by the tools themselves. Every calculation and count runs in JavaScript inside your browser: the numbers you type and the text you paste are never sent to a server, never stored and never shared.</p>
+  <h2>What the tools collect</h2>
+  <p>Nothing. Every calculation, count and password runs in JavaScript inside your browser: the numbers you type, the text you paste and the passwords you generate are never sent to a server, never stored and never shared.</p>
 
-  <h2>Cookies and analytics</h2>
-  <p>This site sets no cookies and runs no analytics or tracking scripts. There are no advertising networks on the page.</p>
+  <h2>Cookies and visitor measurement</h2>
+  <p>The site uses <strong>Google Analytics 4</strong> (measurement ID <code>G-5K8S94QYFR</code>) to count page visits and see which tools people use. Google Analytics sets cookies (named like <code>_ga</code>) in your browser and sends Google your approximate location, browser and device type, the page you opened, and how you arrived — never the numbers or text you enter into a tool. Google processes this data as described in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+  <p>You can refuse this measurement by blocking cookies for this site in your browser, using a content blocker, or installing Google’s <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out browser add-on</a>. Every tool on the site keeps working without it.</p>
+
+  <h2>Advertising</h2>
+  <p>There are no ad networks on the page. If advertising is added in future, this page will be updated before it goes live and the change will be noted here.</p>
 
   <h2>Hosting</h2>
   <p>The site is served by GitHub Pages. Like any web host, GitHub receives standard request information such as your IP address and browser type in order to deliver the page, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. That happens before the page reaches your browser, not through anything this site runs.</p>
@@ -41,8 +54,8 @@
   <p>Links to other sites are provided for convenience. Once you follow one, that site's own privacy policy applies.</p>
 
   <h2>Changes and contact</h2>
-  <p>If advertising is added in future, this page will be updated before it goes live and the change will be noted here. Questions can be raised in the <a href="https://github.com/geuni87/quicktools-lab/issues" rel="noopener">project's issue tracker</a>.</p>
-  <p class="note">Last updated: 10 December 2026.</p>
+  <p>Questions can be raised in the <a href="https://github.com/geuni87/quicktools-lab/issues" rel="noopener">project's issue tracker</a>.</p>
+  <p class="note">Last updated: 12 December 2026.</p>
 
   <p><a href="./">← Back to the calculators</a></p>
 </main>

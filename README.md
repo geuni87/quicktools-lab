@@ -1,6 +1,6 @@
 # QuickTools Lab
 
-Free English web tools that run entirely in the browser — no accounts, no cookies, no tracking.
+Free English web tools that run entirely in the browser — no accounts, nothing you type is uploaded.
 
 **Live site:** https://geuni87.github.io/quicktools-lab/
 
@@ -10,23 +10,46 @@ Free English web tools that run entirely in the browser — no accounts, no cook
 | --- | --- |
 | [`/`](https://geuni87.github.io/quicktools-lab/) | Percentage calculator, discount calculator, margin & markup calculator, tip & bill split |
 | [`/words.html`](https://geuni87.github.io/quicktools-lab/words.html) | Word and character counter with sentences, paragraphs, reading time and speaking time |
+| [`/age-calculator.html`](https://geuni87.github.io/quicktools-lab/age-calculator.html) | Exact age in years, months and days, total days lived and a next-birthday countdown |
+| [`/password-generator.html`](https://geuni87.github.io/quicktools-lab/password-generator.html) | Strong random passwords with length, character types and a strength meter in bits |
 | `/privacy.html` | What the site does and does not collect |
 
 ## How it is built
 
-Hand-written HTML, CSS and JavaScript. No frameworks, no build step, no external requests — the whole site is a handful of static files, which is why it loads fast and works offline once cached.
+Hand-written HTML, CSS and JavaScript. No frameworks, no build step — the whole site is a handful of static files, which is why it loads fast and works offline once cached.
 
 ```
-index.html      the calculators (main landing page)
-words.html      word & character counter
-privacy.html    privacy statement
-styles.css      shared stylesheet (responsive, dark mode)
-app.js          calculator logic
-words.js        word counter logic
-sitemap.xml     URLs for search engines
-robots.txt      crawler rules + sitemap location
-404.html        not-found page
-og-image.png    social sharing image (1200×630)
+index.html             the calculators (main landing page)
+words.html             word & character counter
+age-calculator.html    age & birthday countdown
+password-generator.html random password generator
+privacy.html           privacy statement (includes the analytics disclosure)
+styles.css             shared stylesheet (responsive 390px+, dark mode)
+app.js                 calculator logic
+words.js               word counter logic
+age.js                 age logic
+password.js            password logic
+sitemap.xml            URLs for search engines
+robots.txt             crawler rules + sitemap location
+rss.xml                feed of tools
+404.html               not-found page
+og-image.png           social sharing image (1200×630)
+```
+
+## Visitor measurement
+
+Google Analytics 4, measurement ID `G-5K8S94QYFR`, is installed with the `gtag.js` snippet in the `<head>` of every page. Pages must stay identical in this respect: when a page is added, copy the snippet block and the `styles.css?v=` version from an existing page. What the tag does and how visitors can opt out are described in `privacy.html`.
+
+## Tests
+
+Each tool has a unit test that loads its JavaScript in [quickjs](https://pypi.org/project/quickjs/) with a tiny DOM stub and checks the numbers the page displays:
+
+```
+python3 test_app.py        # percentage, discount, margin, tip (20 checks)
+python3 test_words.py      # word counter (14 checks)
+python3 test_age.py        # age calculator (31 checks)
+python3 test_password.py   # password generator (32 checks)
+./run_tests.sh             # all four, non-zero exit on any failure
 ```
 
 ## SEO setup
@@ -34,7 +57,7 @@ og-image.png    social sharing image (1200×630)
 - Unique `<title>` and `<meta name="description">` per page, canonical URLs, Open Graph and Twitter cards
 - `JSON-LD` structured data: `WebApplication`, `FAQPage` and `BreadcrumbList`
 - Visible how-to, formula table and FAQ text on each tool page
-- `sitemap.xml` and `robots.txt` at the repository root
+- `sitemap.xml`, `rss.xml` and `robots.txt` at the repository root
 
 ## Deploying changes
 
@@ -48,10 +71,12 @@ git push origin main:gh-pages   # publish
 
 If you would rather serve from `main` directly, open **Settings → Pages → Source** and choose **Deploy from a branch → `main` / `(root)`**; after that, `git push` alone is enough.
 
-Stylesheet and script URLs carry a version query (`styles.css?v=3`, `app.js?v=20261210`). Bump it when you change those files, otherwise returning visitors may keep an older cached copy for a few minutes.
+Stylesheet and script URLs carry a version query (`styles.css?v=4`, `app.js?v=20261210`). Bump it when you change those files, otherwise returning visitors may keep an older cached copy for a few minutes.
 
 ## Adding a new tool
 
-1. Copy `words.html` as a starting point and give it its own `<title>`, description, canonical URL and JSON-LD.
-2. Add a card for it on `index.html` so the hub links to it.
-3. Add the new URL to `sitemap.xml`, then request indexing in Google Search Console.
+1. Copy `age-calculator.html` as a starting point and give it its own `<title>`, description, canonical URL and JSON-LD.
+2. Keep the header and footer markup — including the GA4 block and the `styles.css?v=` version — identical to the other pages.
+3. Add a card for it on `index.html` (`All QuickTools Lab tools`) so the hub links to it.
+4. Add the new URL to `sitemap.xml` and an item to `rss.xml`, then request indexing in Google Search Console.
+5. Add a `test_<tool>.py` beside the others and list it in `run_tests.sh`.
