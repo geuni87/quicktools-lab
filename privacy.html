@@ -13,9 +13,109 @@
 <title>Privacy — QuickTools Lab</title>
 <meta name="description" content="How QuickTools Lab handles your data: no accounts, every tool runs in your browser, and the only visitor measurement is Google Analytics 4 — with how to opt out.">
 <link rel="canonical" href="https://geuni87.github.io/quicktools-lab/privacy.html">
+<link rel="alternate" type="application/rss+xml" title="QuickTools Lab RSS" href="https://geuni87.github.io/quicktools-lab/rss.xml" />
+<meta name="theme-color" content="#4f46e5">
 <meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickTools Lab">
+<meta property="og:url" content="https://geuni87.github.io/quicktools-lab/privacy.html">
+<meta property="og:title" content="Privacy — QuickTools Lab">
+<meta property="og:description" content="No accounts, no database, every tool runs in your browser. What the site does and does not collect, and how to opt out of Google Analytics.">
+<meta property="og:image" content="https://geuni87.github.io/quicktools-lab/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy — QuickTools Lab">
+<meta name="twitter:description" content="No accounts, every tool runs in your browser. What QuickTools Lab does and does not collect, and how to opt out of visitor measurement.">
+<meta name="twitter:image" content="https://geuni87.github.io/quicktools-lab/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%25%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css?v=7">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy — QuickTools Lab",
+  "url": "https://geuni87.github.io/quicktools-lab/privacy.html",
+  "description": "How QuickTools Lab handles your data: no accounts, every tool runs in your browser, and the only visitor measurement is Google Analytics 4 — with how to opt out.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-19",
+  "isPartOf": { "@type": "WebSite", "name": "QuickTools Lab", "url": "https://geuni87.github.io/quicktools-lab/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does QuickTools Lab store the passwords I generate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The password generator runs in your browser with the Web Crypto random number generator. The password exists on the page until you navigate away: it is not sent to a server, saved by the site or written to storage. Copying it puts it on your clipboard, so clear the clipboard on a shared computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my date of birth or age saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The age calculator works out the answer in your browser from the dates in the form fields. Neither date is uploaded, logged or stored, and reloading or closing the page clears them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the text I paste into the word counter or token cost calculator uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Text stays in the page inside your browser and is used only to draw the count or token estimate on screen. Nothing is sent to a server or kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the tools still work if I block cookies or analytics?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculators do not use cookies. Blocking cookies for this site, using a content blocker or installing Google's Analytics opt-out browser add-on stops or limits the visitor measurement, and every tool keeps working. JavaScript must be enabled, because the calculations run in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Google Analytics receive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Page visits: the page you opened, how you arrived, your approximate location, browser and device type, and cookie identifiers such as _ga. It never receives the numbers, text, dates or passwords you enter into a tool, because those never leave your browser. The site uses this only to see which tools people use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is QuickTools Lab free, and do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is free and there is no account, login or sign-up. There are no ad networks on the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the site hosted, and can I see its source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub Pages serves the site, and the source is at github.com/geuni87/quicktools-lab. Like any web host, GitHub receives standard request information such as your IP address and browser type in order to deliver the page."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "QuickTools Lab", "item": "https://geuni87.github.io/quicktools-lab/" },
+    { "@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://geuni87.github.io/quicktools-lab/privacy.html" }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -30,40 +130,129 @@
       <a href="age-calculator.html">Age<span class="lg"> Calculator</span></a>
       <a href="password-generator.html">Password<span class="lg"> Generator</span></a>
       <a href="ai-token-cost.html">Token<span class="lg"> Cost</span></a>
+      <a class="optional" href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap prose" style="padding-top:2.4rem">
   <h1 style="font-size:clamp(1.6rem,3vw,2.2rem)">Privacy</h1>
-  <p class="lede" style="max-width:60ch">QuickTools Lab is a set of static pages. There is no account, no login and no database.</p>
+  <p class="lede" style="max-width:60ch">QuickTools Lab is a set of static pages. There is no account, no login and no database. Everything you type into a tool stays in your browser.</p>
 
-  <h2>What the tools collect</h2>
-  <p>Nothing. Every calculation, count and password runs in JavaScript inside your browser: the numbers you type, the text you paste and the passwords you generate are never sent to a server, never stored and never shared.</p>
+  <h2 id="at-a-glance">At a glance</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Tool and what you enter</th><th scope="col">Sent to a server?</th><th scope="col">Saved in your browser?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="./">Percentage, discount, margin &amp; tip calculators</a><br><span class="note">prices, rates, bill amounts, number of people</span></td><td>No</td><td>No</td></tr>
+        <tr><td><a href="words.html">Word &amp; Character Counter</a><br><span class="note">text you type or paste</span></td><td>No</td><td>No</td></tr>
+        <tr><td><a href="age-calculator.html">Age Calculator</a><br><span class="note">dates of birth and measurement dates</span></td><td>No</td><td>No</td></tr>
+        <tr><td><a href="password-generator.html">Password Generator</a><br><span class="note">length and character options</span></td><td>No</td><td>No</td></tr>
+        <tr><td><a href="ai-token-cost.html">AI API Token Cost Calculator</a><br><span class="note">token counts, or text you paste to estimate tokens</span></td><td>No</td><td>No</td></tr>
+        <tr><td>Visitor measurement (Google Analytics 4)<br><span class="note">page address, referrer, device and browser type, approximate location</span></td><td>Yes — to Google</td><td>Cookies such as <code>_ga</code></td></tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h2>Cookies and visitor measurement</h2>
+  <h2 id="what-the-tools-collect">What the tools collect</h2>
+  <p>Nothing. Every calculation, count and password runs in JavaScript inside your browser: the numbers you type, the text you paste and the passwords you generate are never sent to a server, never stored and never shared. The site does not ask you to create an account or sign in, and there is no database on the server that could hold results.</p>
+  <p>What you enter lives only in the open page. It is not written to cookies or to the browser's local storage, so reloading or closing the tab clears it. Each tool also has its own Reset or Clear button if you want to empty the fields right away.</p>
+
+  <h2 id="tool-by-tool">What each tool does with your input</h2>
+  <ul class="steps">
+    <li><strong>Percentage, discount, margin &amp; tip calculators (<a href="./">home page</a>).</strong> The numbers stay in the form fields and are used only to draw the result on the same page. <em>Reset</em> clears the card it belongs to; the other cards are left as they are. Nothing is sent or saved.</li>
+    <li><strong>Word &amp; Character Counter (<a href="words.html">words.html</a>).</strong> The text you paste stays in the text box inside your browser. Nothing is uploaded and nothing is written to storage; <em>Clear</em> empties the box. The counter works offline once the page has loaded.</li>
+    <li><strong>Age Calculator (<a href="age-calculator.html">age-calculator.html</a>).</strong> The date of birth and the optional measurement date stay in the date fields, and the age is worked out in your browser. Neither date is transmitted or saved; closing or reloading the page clears them.</li>
+    <li><strong>Password Generator (<a href="password-generator.html">password-generator.html</a>).</strong> Passwords are made with your browser's cryptographic random number generator (<code>crypto.getRandomValues</code>). The password appears on the page only: it is not sent anywhere, not stored, and not placed in the page address. It reaches your clipboard only when you press <em>Copy password</em>.</li>
+    <li><strong>AI API Token Cost Calculator (<a href="ai-token-cost.html">ai-token-cost.html</a>).</strong> Token counts, the cached share, the request volume and any sample text you paste to estimate tokens are all processed in your browser. Neither the pasted text nor the estimate is uploaded or saved.</li>
+  </ul>
+
+  <h2 id="visitor-measurement">Cookies and visitor measurement</h2>
   <p>The site uses <strong>Google Analytics 4</strong> (measurement ID <code>G-5K8S94QYFR</code>) to count page visits and see which tools people use. Google Analytics sets cookies (named like <code>_ga</code>) in your browser and sends Google your approximate location, browser and device type, the page you opened, and how you arrived — never the numbers or text you enter into a tool. Google processes this data as described in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+  <p>The tools themselves do not use cookies, and the values you type, the text you paste, the dates you enter and the passwords you generate are never part of what Google Analytics receives, because they never leave your browser.</p>
+  <p>For a concrete example: if you open the Word Counter, paste a 2,000-word article and close the tab, Google Analytics receives a page view for <code>words.html</code> with your browser and device type, approximate location and how you arrived — and nothing else from the page. The article itself is never sent, and it disappears from the page when the tab closes.</p>
   <p>You can refuse this measurement by blocking cookies for this site in your browser, using a content blocker, or installing Google’s <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out browser add-on</a>. Every tool on the site keeps working without it.</p>
 
-  <h2>Advertising</h2>
+  <h2 id="advertising">Advertising</h2>
   <p>There are no ad networks on the page. If advertising is added in future, this page will be updated before it goes live and the change will be noted here.</p>
 
-  <h2>Hosting</h2>
+  <h2 id="hosting">Hosting</h2>
   <p>The site is served by GitHub Pages. Like any web host, GitHub receives standard request information such as your IP address and browser type in order to deliver the page, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. That happens before the page reaches your browser, not through anything this site runs.</p>
 
-  <h2>External links</h2>
+  <h2 id="choices">Your choices</h2>
+  <ul class="steps">
+    <li><strong>Block cookies for this site.</strong> Your browser's site settings can refuse cookies from this address; the calculators do not need them.</li>
+    <li><strong>Use an opt-out add-on or content blocker.</strong> Google’s Analytics opt-out add-on or any content blocker stops or limits the measurement, and every tool keeps working.</li>
+    <li><strong>Work without the network.</strong> Once a page has loaded, the calculations need no connection. Save or bookmark a tool to open it again later.</li>
+    <li><strong>Read the source.</strong> The site is hand-written HTML, CSS and JavaScript with no build step. Every page's markup and scripts can be viewed from your browser, and the source is public in the <a href="https://github.com/geuni87/quicktools-lab" rel="noopener">project repository</a>.</li>
+  </ul>
+
+  <h2 id="external-links">External links</h2>
   <p>Links to other sites are provided for convenience. Once you follow one, that site's own privacy policy applies.</p>
 
-  <h2>Changes and contact</h2>
-  <p>Questions can be raised in the <a href="https://github.com/geuni87/quicktools-lab/issues" rel="noopener">project's issue tracker</a>.</p>
-  <p class="note">Last updated: 12 December 2026.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details open>
+    <summary>Does QuickTools Lab store the passwords I generate?</summary>
+    <p>No. The password generator runs in your browser with the Web Crypto random number generator. The password exists on the page until you navigate away: it is not sent to a server, saved by the site or written to storage. Copying it puts it on your clipboard, so clear the clipboard on a shared computer.</p>
+  </details>
+  <details>
+    <summary>Is my date of birth or age saved?</summary>
+    <p>No. The age calculator works out the answer in your browser from the dates in the form fields. Neither date is uploaded, logged or stored, and reloading or closing the page clears them.</p>
+  </details>
+  <details>
+    <summary>Is the text I paste into the word counter or token cost calculator uploaded?</summary>
+    <p>No. Text stays in the page inside your browser and is used only to draw the count or token estimate on screen. Nothing is sent to a server or kept.</p>
+  </details>
+  <details>
+    <summary>Do the tools still work if I block cookies or analytics?</summary>
+    <p>Yes. The calculators do not use cookies. Blocking cookies for this site, using a content blocker or installing Google's Analytics opt-out browser add-on stops or limits the visitor measurement, and every tool keeps working. JavaScript must be enabled, because the calculations run in your browser.</p>
+  </details>
+  <details>
+    <summary>What does Google Analytics receive?</summary>
+    <p>Page visits: the page you opened, how you arrived, your approximate location, browser and device type, and cookie identifiers such as <code>_ga</code>. It never receives the numbers, text, dates or passwords you enter into a tool, because those never leave your browser. The site uses this only to see which tools people use.</p>
+  </details>
+  <details>
+    <summary>Is QuickTools Lab free, and do I need an account?</summary>
+    <p>Yes, it is free and there is no account, login or sign-up. There are no ad networks on the page.</p>
+  </details>
+  <details>
+    <summary>Where is the site hosted, and can I see its source?</summary>
+    <p>GitHub Pages serves the site, and the source is at <a href="https://github.com/geuni87/quicktools-lab" rel="noopener">github.com/geuni87/quicktools-lab</a>. Like any web host, GitHub receives standard request information such as your IP address and browser type in order to deliver the page.</p>
+  </details>
+
+  <h2 id="changes">Changes and contact</h2>
+  <p>Questions can be raised in the <a href="https://github.com/geuni87/quicktools-lab/issues" rel="noopener">project's issue tracker</a>. When anything on this page changes, the date below is updated.</p>
+  <p class="note">Last updated: 19 December 2026.</p>
+
+  <h2 id="more-tools">QuickTools Lab tools</h2>
+  <ul class="steps">
+    <li><a href="./">Percentage, discount, margin &amp; tip calculators</a> — four everyday money calculators that run entirely in your browser.</li>
+    <li><a href="words.html">Word &amp; Character Counter</a> — words, characters, sentences, reading time and speaking time, counted locally.</li>
+    <li><a href="age-calculator.html">Age Calculator</a> — exact age, total days lived and a next-birthday countdown from dates that never leave your device.</li>
+    <li><a href="password-generator.html">Password Generator</a> — strong random passwords made with your browser's secure random generator.</li>
+    <li><a href="ai-token-cost.html">AI API Token Cost Calculator</a> — estimate Claude, GPT and Gemini API costs without uploading a prompt.</li>
+  </ul>
 
   <p><a href="./">← Back to the calculators</a></p>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span class="brand-name small">QuickTools<span class="lab">Lab</span></span>
+    <div>
+      <span class="brand-name small">QuickTools<span class="lab">Lab</span></span>
+      <p class="muted">Static pages: no account, no login, no database.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="./">Calculators</a>
+      <a href="words.html">Word Counter</a>
+      <a href="age-calculator.html">Age Calculator</a>
+      <a href="password-generator.html">Password Generator</a>
+      <a href="ai-token-cost.html">AI Token Cost</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="sitemap.xml">Sitemap</a>
+    </nav>
     <p class="muted small">© <span id="year">2026</span> QuickTools Lab</p>
   </div>
 </footer>

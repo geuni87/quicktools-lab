@@ -86,10 +86,58 @@
     },
     {
       "@type": "Question",
-      "name": "Is this calculator free and is my data stored?",
+      "name": "Is the calculator free, and is my data stored?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, it is completely free and needs no account. Every calculation runs inside your browser, so the numbers you type are never sent to a server or stored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate a percentage increase or decrease?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the old value from the new one, divide by the old value and multiply by 100: (new − old) ÷ old × 100. A price that falls from $80 to $60 changed by −25%, and a wage rising from $18.50 to $20.35 rose by 10%. The third row of the percentage calculator does this and labels the result increase, decrease or no change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I split a bill with a tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the bill by the tip rate to get the tip, add it to the bill, then divide by the number of people. An $80 bill with an 18% tip adds $14.40 for a $94.40 total, which is $23.60 each for four people. A $64 bill with 20% comes to $76.80, or $38.40 each for two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out a price from a target profit margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the cost by one minus the margin: price = cost ÷ (1 − margin ÷ 100). A $25 cost at a 45% target margin needs $25 ÷ 0.55 = $45.45. Adding 45% to the cost instead would give $36.25 and only a 31.03% margin, because margin is measured against the selling price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between percent and percentage points?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A change in percentage points is a simple subtraction between two percentages; a change in percent is relative to the starting value. If a rate rises from 4% to 5%, that is 1 percentage point — and a 25% increase, because the rise is a quarter of the 4% it started from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find what percent one number is of another?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the part by the whole and multiply by 100. A score of 43 out of 50 is 43 ÷ 50 × 100 = 86%, and 50 of 200 is 25%. Use the second row of the percentage calculator, “part is what percent of whole?”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these calculators for sales tax or VAT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tax added to a price is a percentage of that price: 8.25% of $120 is $9.90, so the taxed total is $129.90. Enter the tax rate in the percentage calculator with the price to get the amount. The dollar sign is only a display convention — enter amounts in your own currency."
       }
     }
   ]
@@ -354,6 +402,13 @@
       <li><strong>Press Copy results</strong> to paste the answer into a message, invoice or note. Reset clears that calculator only.</li>
     </ol>
 
+    <h2 id="calculators-explained">What each calculator answers</h2>
+    <p>The page holds four independent calculators. Each card asks one kind of money question, updates its answer as you type, and resets on its own — <em>Reset</em> clears only the card you press it in. Leave a row empty if you do not need it; it simply shows nothing.</p>
+    <p><strong>Percentage calculator.</strong> Three rows cover the everyday percentage questions: <em>What is 15% of 200?</em> gives the part (30); <em>30 is what percent of 200?</em> gives the share (15%); and <em>Change from 200 to 250</em> gives the percentage change (+25% increase). A positive change carries a plus sign, a fall shows a minus sign, and an unchanged value reads “no change”. A score of 43 out of 50 is 86%, a price cut from $80 to $60 is a 25% decrease, and a pay rise from $18.50 to $20.35 is a 10% increase.</p>
+    <p><strong>Discount calculator.</strong> The top half takes an original price and a discount rate: 30% off $250 saves $75 and leaves $175 to pay. The bottom half works backwards from a sale price and the discount that was taken: an item priced at $119 after 30% off was $170 before the sale, so the discount was worth $51. For a sales tax or service charge, enter the rate with the price in the percentage calculator: 8.25% of $120 is $9.90, making the taxed total $129.90.</p>
+    <p><strong>Margin &amp; markup calculator.</strong> Enter a cost and a selling price to see the profit, the margin (profit ÷ selling price) and the markup (profit ÷ cost). An item that costs $25 and sells for $40 makes $15 — a 37.5% margin and a 60% markup. Fill in the second pair of fields to price from a target: at a 45% target margin, a $25 cost needs a $45.45 price. Count every cost of the sale in the cost figure — shipping, packaging and marketplace fees included — because margin is measured against the price the customer pays.</p>
+    <p><strong>Tip &amp; bill split.</strong> Enter the bill, the tip percentage and the number of people to get the tip, the total and each person’s share. A $64 dinner at 20% comes to $76.80, or $38.40 each between two people. An $80 bill at 18% for four people is $23.60 each. Each share is rounded to the nearest cent, so a split that does not divide evenly — a $59.80 total across three people shows $19.93 each — can land a cent away from the bill total.</p>
+
     <h2 id="formulas">Formulas and worked examples</h2>
     <div class="table-wrap">
       <table>
@@ -375,6 +430,35 @@
     </div>
     <p class="note">Amounts are shown in your own currency — the calculator adds a dollar sign but the maths is the same in euros, pounds or won. Results are rounded to two decimals for money and to two decimals for percentages.</p>
 
+    <h2 id="mistakes">Common percentage mistakes</h2>
+    <ul class="steps">
+      <li><strong>Adding the discount back instead of dividing.</strong> A $100 price cut to $80 is 20% off, but 20% of $80 is $16 — adding it back gives $96, not $100. Undo a discount by dividing: $80 ÷ (1 − 0.20) = $100.</li>
+      <li><strong>Stacking discounts by adding the rates.</strong> 20% off followed by a further 10% off is not 30% off. A $100 item falls to $80 and then to $72 — a 28% saving in total, because the second discount applies to the lower price.</li>
+      <li><strong>Confusing percent with percentage points.</strong> A rate that moves from 4% to 5% has risen 1 percentage point, but it is a 25% increase. Use the percentage-change row (4 → 5) for the relative change, and plain subtraction for percentage points.</li>
+      <li><strong>Charging a markup and expecting a margin.</strong> Adding 40% to a $60 cost gives an $84 price, which is only a 28.57% margin. A 40% margin on $60 needs a $100 price — ask for a price from a target margin instead of adding a percentage to cost.</li>
+      <li><strong>Multiplying the sale price by 1 plus the discount.</strong> A jacket at $68 after 15% off was $80, not $68 × 1.15 = $78.20. The discount was taken from the higher original price, so the way back is division.</li>
+    </ul>
+
+    <h2 id="examples">Worked examples</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Situation — what to enter</th><th scope="col">What the calculator shows</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dinner for two — Tip &amp; bill split: bill 64, tip 20%, people 2</td><td>Tip $12.80 · total $76.80 · $38.40 each</td></tr>
+          <tr><td>Sale rack — Discount: original price 250, discount 30%</td><td>Final price $175.00 · you save $75.00</td></tr>
+          <tr><td>Price before the sale — Discount (backwards): sale price 119, discount taken 30%</td><td>Original price $170.00 · the item was $51.00 more</td></tr>
+          <tr><td>Sales tax on an order — Percentage: what is 8.25% of 120</td><td>9.9 — add it to $120 for a total of $129.90</td></tr>
+          <tr><td>Test or quiz score — Percentage: 43 is what percent of 50</td><td>86%</td></tr>
+          <tr><td>Pay rise — Percentage: change from 18.50 to 20.35</td><td>+10% increase</td></tr>
+          <tr><td>Pricing a product — Margin &amp; markup: cost 25, selling price 40</td><td>Profit $15.00 · margin 37.5% · markup 60%</td></tr>
+          <tr><td>Hitting a target margin — Margin &amp; markup: cost 25, target margin 45%</td><td>$45.45 to charge · $20.45 profit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The dollar sign is only a display convention: the same numbers work in euros, pounds or won.</p>
+
     <h2 id="faq">Frequently asked questions</h2>
     <details open>
       <summary>How do I calculate a percentage of a number?</summary>
@@ -390,11 +474,43 @@
     </details>
     <details>
       <summary>Is the calculator free, and is my data stored?</summary>
-      <p>It is free and needs no account. Every calculation runs inside your browser, so the numbers you type are never sent to a server, saved or shared. The page works offline once loaded.</p>
+      <p>It is free and needs no account. Every calculation runs inside your browser, so the numbers you type are never sent to a server, saved or shared — see the <a href="privacy.html">privacy page</a> for details. The page works offline once loaded.</p>
+    </details>
+    <details>
+      <summary>How do I calculate a percentage increase or decrease?</summary>
+      <p>Subtract the old value from the new one, divide by the old value and multiply by 100: (new − old) ÷ old × 100. A price that falls from $80 to $60 changed by (60 − 80) ÷ 80 × 100 = −25%, and a wage rising from $18.50 to $20.35 rose by (20.35 − 18.50) ÷ 18.50 × 100 = 10%. The third row of the percentage calculator does this for you and labels the result increase, decrease or no change.</p>
+    </details>
+    <details>
+      <summary>How do I split a bill with a tip?</summary>
+      <p>Multiply the bill by the tip rate to get the tip, add it to the bill, then divide by the number of people. An $80 bill with an 18% tip adds $14.40 for a $94.40 total, which is $23.60 each for four people. A $64 bill with 20% comes to $76.80, or $38.40 each for two. Because each share is rounded to the cent, splitting a total that does not divide evenly can leave a cent difference between the parts and the whole.</p>
+    </details>
+    <details>
+      <summary>How do I work out a price from a target profit margin?</summary>
+      <p>Divide the cost by one minus the margin: price = cost ÷ (1 − margin ÷ 100). A $25 cost at a 45% target margin needs $25 ÷ 0.55 = $45.45. Adding 45% to the cost instead would give $36.25 and only a 31.03% margin, because margin is measured against the selling price.</p>
+    </details>
+    <details>
+      <summary>What is the difference between percent and percentage points?</summary>
+      <p>A change measured in percentage points is a simple subtraction between two percentages; a change measured in percent is relative to the starting value. If an interest rate rises from 4% to 5%, that is 1 percentage point — and a 25% increase, because the rise is a quarter of the 4% it started from.</p>
+    </details>
+    <details>
+      <summary>How do I find what percent one number is of another?</summary>
+      <p>Divide the part by the whole and multiply by 100. A score of 43 out of 50 is 43 ÷ 50 × 100 = 86%, and 50 of 200 is 25%. Use the second row of the percentage calculator — “part is what percent of whole?” — and it shows the percentage next to the numbers you entered.</p>
+    </details>
+    <details>
+      <summary>Can I use these calculators for sales tax or VAT?</summary>
+      <p>Yes. Tax added to a price is a percentage of that price: 8.25% of $120 is $9.90, so the taxed total is $129.90. Enter the tax rate with the price in the percentage calculator to get the amount, then add it to the price. The dollar sign is only a display convention — enter amounts in your own currency.</p>
     </details>
 
     <h2>More free tools</h2>
-    <p>Count words, characters and reading time with the <a href="words.html">Word &amp; Character Counter</a>. Work out an exact age, days lived and the next birthday with the <a href="age-calculator.html">Age Calculator</a>. Create a strong login with the <a href="password-generator.html">Password Generator</a>. Price a Claude, GPT or Gemini workload with the <a href="ai-token-cost.html">AI API Token Cost Calculator</a>. New tools are added as the lab grows — the <a href="sitemap.xml">sitemap</a> lists everything currently live.</p>
+    <p>Every tool on QuickTools Lab runs in your browser and is free to use. The pages that pair with these money calculators:</p>
+    <ul class="steps">
+      <li><a href="words.html">Word &amp; Character Counter</a> — paste a draft to see words, characters, sentences, reading time and speaking time. Handy for trimming the product description you are about to price or the message that goes with an invoice.</li>
+      <li><a href="age-calculator.html">Age Calculator</a> — exact age in years, months and days, total days lived, the weekday you were born on and a countdown to your next birthday.</li>
+      <li><a href="password-generator.html">Password Generator</a> — a strong random password made on your device, with a strength meter in bits. Useful when you open an account with a new supplier, bank or marketplace to sell on.</li>
+      <li><a href="ai-token-cost.html">AI API Token Cost Calculator</a> — what Claude, GPT and Gemini models charge per request, per day and per month at your token volume, with prompt-caching and Batch discounts.</li>
+      <li><a href="privacy.html">Privacy</a> — what the site does and does not collect, including how visitor measurement works and how to opt out.</li>
+    </ul>
+    <p>New tools are added as the lab grows — the <a href="sitemap.xml">sitemap</a> lists everything currently live.</p>
   </section>
 </main>
 

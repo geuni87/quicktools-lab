@@ -99,6 +99,46 @@
         "@type": "Answer",
         "text": "Prices are the providers' published list prices in USD per million tokens, read from their own pricing pages on 12 December 2026, and they change often — check the links on this page before you commit to a budget. The calculator itself runs entirely in your browser: no prompt, token count or estimate is sent anywhere."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a token in plain terms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A token is a small chunk of text — usually a word or part of a word — and models read and bill everything in tokens. English prose runs about four characters per token, so 1,000 words (roughly 6,000 characters) is about 1,500 tokens; Korean, Chinese and Japanese text runs close to one token per character. For example, the 44-character sentence “The quick brown fox jumps over the lazy dog.” is 11 tokens, and 안녕하세요 is 5 tokens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I estimate tokens from a word count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For English, multiply the word count by about 1.5: 100 words is roughly 150 tokens and 1,000 words about 1,500. For Korean, Chinese or Japanese, count characters instead — about one token per character. The text box above does this conversion for pasted text, and the provider's token-counting endpoint gives the exact figure for a bill."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do input and output tokens cost the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Output is five times the input price on twelve of the thirteen models here — for example Claude Sonnet 5.5 charges $2 per million input tokens but $10 per million output tokens — and Gemini 3.5 Flash-Lite is 8.3 times ($0.30 in, $2.50 out). Output is where most of the cost of a long answer sits, which is why trimming an answer saves money fastest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a customer support chatbot cost per month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 2,000 replies a day, each with 1,500 input tokens (80% of them cached) and a 200-token answer, the monthly cost is $8.52 on Claude Haiku 5.5 or GPT-6 Luna, $81.60 on GPT-6.1 Terra, $163.20 on Claude Sonnet 5.5, $638.40 on Claude Fable 5.2 and $652.80 on GPT-6.3 Astra. Without caching the cheapest option is $15.00 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when the Gemini 3.8 Flash promotional price ends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gemini 3.8 Flash is at promotional rates through 31 December 2026 and doubles to $1.50 input, $0.15 cached and $7.50 output per million tokens on 1 January 2027. Until the price table is updated, double that model's monthly figure — at the default workload of 2,000 input and 500 output tokens, 1,000 requests a day, that is $101.25 becoming $202.50 a month."
+      }
     }
   ]
 }
@@ -440,6 +480,31 @@
       <li><strong>Read the table.</strong> Per request, per day and per 30 days for every model. Rows within a fraction of a cent of each other are all marked cheapest, because list prices genuinely tie — GPT-6 Luna and Claude Haiku 5.5 are both $0.10 and $0.50 per million.</li>
     </ol>
 
+    <h2 id="tokens">What is a token, and how many tokens is your text?</h2>
+    <p>AI models read and bill text in <strong>tokens</strong> — small pieces of words rather than whole words. A common English word is one token; a long or unusual word may split into two or three; punctuation usually adds a token of its own. The same sentence therefore counts the same everywhere, but the exact number depends on how the model's tokenizer cuts it.</p>
+    <p>The estimator in the text box above follows the rule of thumb the providers publish: <strong>about four Latin characters per token, and about one token per Korean, Chinese or Japanese character</strong>. It counts every character, including spaces, divides the non-CJK part by four, adds the CJK characters and rounds to a whole token. Three quick checks:</p>
+    <ul class="steps">
+      <li><strong>“The quick brown fox jumps over the lazy dog.”</strong> — 44 characters, 11 tokens.</li>
+      <li><strong>“Hello world”</strong> — 11 characters, 3 tokens.</li>
+      <li><strong>“안녕하세요”</strong> — five Korean characters, 5 tokens.</li>
+    </ul>
+    <p>Typical sizes follow from the same rule. A 1,000-word English article is about 6,000 characters and therefore roughly 1,500 tokens; a 280-character social post is about 70 tokens; 1,000 characters of Korean text is about 1,000 tokens. For a bill you can rely on, use the provider's own token-counting endpoint — Claude 4.7 and newer models, for example, produce around 30% more tokens for the same text than this estimate. To count the words and characters in a draft first, use the <a href="words.html">Word &amp; Character Counter</a>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Text</th><th scope="col">Length</th><th scope="col">Roughly</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Short social post</td><td>280 characters</td><td>70 tokens</td></tr>
+          <tr><td>Email or short note (100 words)</td><td>600 characters</td><td>150 tokens</td></tr>
+          <tr><td>Blog article (1,000 words)</td><td>6,000 characters</td><td>1,500 tokens</td></tr>
+          <tr><td>Long report chapter (5,000 words)</td><td>30,000 characters</td><td>7,500 tokens</td></tr>
+          <tr><td>Korean or Japanese text</td><td>1,000 characters</td><td>1,000 tokens</td></tr>
+          <tr><td>Source code</td><td>1,000 characters</td><td>about 250 by this estimator — real tokenizers vary</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2 id="formula">How the estimate is worked out</h2>
     <p>Every figure is list price multiplied by the number of millions of tokens, with the cached share billed at the cache-read rate and the Batch toggle halving the result. This is the arithmetic for one request of 2,000 input and 500 output tokens on GPT-6.1 Terra ($1.00 in, $0.05 cached, $5.00 out):</p>
     <div class="table-wrap">
@@ -464,7 +529,7 @@
     <ul class="steps">
       <li><strong>Move the model, not the product.</strong> Send routing, extraction and classification to a small model and keep the frontier model for the steps that fail without it. In the table the same workload spans more than 80× from the cheapest to the priciest.</li>
       <li><strong>Cache the part that repeats.</strong> System prompts, style guides and long documents are the same on every call. Put them first and mark them as cacheable; on Claude a 5-minute cache pays for itself after a single read.</li>
-      <li><strong>Shorten the output.</strong> Output tokens are five to fifteen times the input price on most models, so an answer trimmed from 800 to 300 tokens saves more than rewriting the prompt.</li>
+      <li><strong>Shorten the output.</strong> Output tokens are five times the input price on twelve of the thirteen models here, and 8.3 times on Gemini 3.5 Flash-Lite, so an answer trimmed from 800 to 300 tokens saves more than rewriting the prompt.</li>
       <li><strong>Queue what can wait.</strong> Batch work is half price on all three providers. Nightly reports, backfills and bulk tagging belong there, not on an interactive endpoint.</li>
     </ul>
 
@@ -482,6 +547,43 @@
       </table>
     </div>
     <p class="note">Only standard-tier text prices are modelled. Long-context surcharges, priority or fast modes, fine-tuning, tool calls, image and audio tokens, regional-processing uplifts and taxes are outside the estimate. Cache-read rates are shown as the “cached in” column; cache writes and context storage are extra.</p>
+
+    <h2 id="scenarios">What common AI workloads cost</h2>
+    <p>Four jobs people price most often, run through the calculator at the volumes shown. Each row fixes the input, output, request count, caching share and Batch setting and changes only the model, so the differences come from list prices alone. “Cheapest” is Claude Haiku 5.5 or GPT-6 Luna, which tie at $0.10 input and $0.50 output per million tokens.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Workload and settings</th><th scope="col">Cheapest</th><th scope="col">GPT-6.1 Terra</th><th scope="col">Claude Sonnet 5.5</th><th scope="col">Claude Fable 5.2</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Support chatbot</strong><br><span class="note">1,500 input + 200 output per reply · 2,000 replies a day · 80% of input cached</span></td><td>$8.52 / month</td><td>$81.60 / month</td><td>$163.20 / month</td><td>$638.40 / month</td></tr>
+          <tr><td><strong>Document summarizer</strong><br><span class="note">12,000 input + 400 output per document · 200 documents a day</span></td><td>$8.40 / month</td><td>$84.00 / month</td><td>$168.00 / month</td><td>$672.00 / month</td></tr>
+          <tr><td><strong>Overnight batch tagging</strong><br><span class="note">800 input + 20 output per item · 20,000 items a day · Batch API on</span></td><td>$27.00 / month</td><td>$270.00 / month</td><td>$540.00 / month</td><td>$2,160.00 / month</td></tr>
+          <tr><td><strong>Blog drafting</strong><br><span class="note">500 input + 1,500 output per draft · 20 drafts a day</span></td><td>$0.48 / month</td><td>$4.80 / month</td><td>$9.60 / month</td><td>$38.40 / month</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">A month is 30 days, as in the calculator. Caching and Batch are applied only where the settings say so. The support chatbot costs $15.00 a month on Haiku 5.5 or Luna without caching — the repeated system prompt is about 43% of that bill — and the same tagging job without Batch would be $54.00 on those models. Enter the settings in the calculator above to see the other models for a workload.</p>
+
+    <h2 id="budget">What a $100 monthly budget buys</h2>
+    <p>If you have a fixed budget rather than a fixed volume, it helps to ask the reverse question: how many requests will $100 cover? For one request of 2,000 input tokens and 500 output tokens at standard rates with no caching or Batch discount, this is how many requests a monthly budget of $100 or $1,000 covers, for models at each price point:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Model (list price per 1M tokens)</th><th scope="col">Cost per request</th><th scope="col">Requests for $100</th><th scope="col">Requests for $1,000</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GPT-6 Luna · Claude Haiku 5.5 ($0.10 in / $0.50 out)</td><td>$0.00045</td><td>222,222</td><td>2,222,222</td></tr>
+          <tr><td>Gemini 3.5 Flash-Lite ($0.30 in / $2.50 out)</td><td>$0.00185</td><td>54,054</td><td>540,540</td></tr>
+          <tr><td>GPT-6.1 Terra ($1.00 in / $5.00 out), 80% cached</td><td>$0.00298</td><td>33,557</td><td>335,570</td></tr>
+          <tr><td>GPT-6.1 Terra ($1.00 in / $5.00 out)</td><td>$0.00450</td><td>22,222</td><td>222,222</td></tr>
+          <tr><td>Claude Sonnet 5.5 · GPT-6.2 Sol ($2.00 in / $10.00 out)</td><td>$0.00900</td><td>11,111</td><td>111,111</td></tr>
+          <tr><td>Claude Opus 5.5 · Gemini 4 Carbon ($4.00 in / $20.00 out)</td><td>$0.01800</td><td>5,555</td><td>55,555</td></tr>
+          <tr><td>GPT-6.3 Astra · Claude Fable 5.2 ($8.00 in / $40.00 out)</td><td>$0.03600</td><td>2,777</td><td>27,777</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Requests are rounded down to whole requests. Halving the price per token doubles the requests; moving from a flagship model to a mid-tier one buys four times as many at the same budget. What that trade costs in answer quality is not something a price table can measure.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
     <details open>
@@ -502,11 +604,38 @@
     </details>
     <details>
       <summary>Are the prices current, and is my text uploaded?</summary>
-      <p>Prices are the providers' published list prices, read from their own pricing pages on 12 December 2026, and they change often — check the links above before you commit to a budget. The calculator runs entirely in your browser: no prompt, token count or estimate is sent anywhere.</p>
+      <p>Prices are the providers' published list prices, read from their own pricing pages on 12 December 2026, and they change often — check the links above before you commit to a budget. The calculator runs entirely in your browser: no prompt, token count or estimate is sent anywhere. See the <a href="privacy.html">privacy page</a> for what the site does and does not collect.</p>
+    </details>
+    <details>
+      <summary>What is a token in plain terms?</summary>
+      <p>A token is a small chunk of text — usually a word or part of a word — and models read and bill everything in tokens. English prose runs about four characters per token, so 1,000 words (roughly 6,000 characters) is about 1,500 tokens; Korean, Chinese and Japanese text runs close to one token per character. The 44-character sentence “The quick brown fox jumps over the lazy dog.” is 11 tokens by that rule, and 안녕하세요 is 5 tokens.</p>
+    </details>
+    <details>
+      <summary>How do I estimate tokens from a word count?</summary>
+      <p>For English, multiply the word count by about 1.5: 100 words is roughly 150 tokens and 1,000 words about 1,500. For Korean, Chinese or Japanese, count characters instead — about one token per character. The text box above does this conversion for pasted text, and the provider's token-counting endpoint gives the exact figure for a bill.</p>
+    </details>
+    <details>
+      <summary>Do input and output tokens cost the same?</summary>
+      <p>No. Output is five times the input price on twelve of the thirteen models here — for example Claude Sonnet 5.5 charges $2 per million input tokens but $10 per million output tokens — and Gemini 3.5 Flash-Lite is 8.3 times ($0.30 in, $2.50 out). Output is where most of the cost of a long answer sits, which is why trimming an answer saves money fastest.</p>
+    </details>
+    <details>
+      <summary>How much does a customer support chatbot cost per month?</summary>
+      <p>At 2,000 replies a day, each with 1,500 input tokens (80% of them cached) and a 200-token answer, the monthly cost is $8.52 on Claude Haiku 5.5 or GPT-6 Luna, $81.60 on GPT-6.1 Terra, $163.20 on Claude Sonnet 5.5, $638.40 on Claude Fable 5.2 and $652.80 on GPT-6.3 Astra. Without caching the cheapest option is $15.00 a month.</p>
+    </details>
+    <details>
+      <summary>What happens when the Gemini 3.8 Flash promotional price ends?</summary>
+      <p>Gemini 3.8 Flash is at promotional rates through 31 December 2026 and doubles to $1.50 input, $0.15 cached and $7.50 output per million tokens on 1 January 2027. Until the price table is updated, double that model's monthly figure — at the default workload of 2,000 input and 500 output tokens, 1,000 requests a day, that is $101.25 becoming $202.50 a month.</p>
     </details>
 
     <h2>More free tools</h2>
-    <p>Count the words in a prompt with the <a href="words.html">Word &amp; Character Counter</a>, price everyday money questions with the <a href="./">percentage, discount and margin calculators</a>, work out an exact age with the <a href="age-calculator.html">Age Calculator</a>, or make a strong login with the <a href="password-generator.html">Password Generator</a>.</p>
+    <p>Every tool on QuickTools Lab is free and runs in your browser. These other tools and pages pair with the token cost calculator:</p>
+    <ul class="steps">
+      <li><a href="words.html">Word &amp; Character Counter</a> — count words and characters in a prompt or article before pasting it here, with reading time and speaking time.</li>
+      <li><a href="./">Percentage, discount, margin &amp; tip calculators</a> — four everyday money calculators for percentages, sale prices, profit margins and splitting a bill.</li>
+      <li><a href="age-calculator.html">Age Calculator</a> — exact age in years, months and days, total days lived and a countdown to your next birthday.</li>
+      <li><a href="password-generator.html">Password Generator</a> — a strong random password made on your device, with a strength meter in bits, for your API and billing accounts.</li>
+      <li><a href="privacy.html">Privacy</a> — what the site does and does not collect, and how to opt out of visitor measurement.</li>
+    </ul>
   </section>
 </main>
 

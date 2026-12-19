@@ -89,6 +89,54 @@
         "@type": "Answer",
         "text": "Yes. Fill in the optional date field to see how old someone was, or will be, on that day — useful for forms, visa applications and school entry cut-offs."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How old am I in days, weeks or hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your date of birth and read the four total figures under the exact age. Someone born on 10 March 1990 is 13,426 days old on 12 December 2026 — 441 months, 1,918 weeks and 322,224 hours. The totals count real calendar days, so they include every leap day and differ from multiplying your age by 365."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many days until my next birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The birthday section shows the next birthday’s date, how many days away it is and the age you will turn — for 10 March 1990 measured on 12 December 2026 that is 10 March 2027, 88 days away, turning 37. If today is the birthday it says Today. A 29 February birthday falls on 28 February in common years and back on 29 February in leap years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What day of the week was I born on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The “Born on a” figure gives the weekday for your date of birth — 10 March 1990 was a Saturday. It is worked out from the calendar date itself, so it does not change with time zones or daylight saving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator count leap days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Total days are counted from calendar date to calendar date, so every 29 February between birth and the measurement date adds one day. Between 10 March 1990 and 12 December 2026 there are nine leap days (1992 to 2024), which is part of why the total is 13,426 days rather than 36 × 365 = 13,140."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out a child’s age for school entry or a form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fill in the date of birth, then put the cut-off date the form names in “Age on (optional)”. A child born on 1 September 2019 is 7 years, 0 months and 0 days old on 1 September 2026. Leaving “Age on” empty measures the age as of today."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my date of birth uploaded or saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The age calculation runs in JavaScript inside your browser: the dates stay in the form fields, are never sent to a server and are not written to storage. Closing or reloading the page clears them."
+      }
     }
   ]
 }
@@ -212,6 +260,55 @@
     </div>
     <p class="note">The weekday shown is the day of the week you were born on. Days, weeks and hours are counted from the birth date up to the measurement date, so they include every leap day.</p>
 
+    <h2 id="results">What each result means</h2>
+    <p>Every figure on the calculator comes from the same pair of dates — a date of birth and a measurement date, which is today unless you fill in “Age on”. Using someone born on 10 March 1990 and measured on 12 December 2026, the card shows:</p>
+    <ul class="steps">
+      <li><strong>Exact age — 36 years, 9 months, 2 days.</strong> Whole calendar years first, then whole months, then the leftover days. This is the figure forms and official documents usually ask for.</li>
+      <li><strong>Total months — 441 months.</strong> Years × 12 plus complete months, so a long span is easy to compare on one scale.</li>
+      <li><strong>Total weeks — 1,918 weeks.</strong> Complete 7-day weeks since birth; any extra days are written after the word “weeks”.</li>
+      <li><strong>Total days — 13,426 days</strong> and <strong>total hours — 322,224 hours.</strong> Real calendar days (days × 24), including every leap day between the two dates.</li>
+      <li><strong>Next birthday — March 10, 2027, 88 days away, turning 37.</strong> If the birthday is today, the card says “Today” and “Happy birthday!” instead of a countdown.</li>
+      <li><strong>Born on a — Saturday, March 10, 1990.</strong> The weekday of the date of birth, which quizzes, biography pages and “what day was I born?” checks often want.</li>
+    </ul>
+
+    <h2 id="uses">When you need an age to the day</h2>
+    <ul class="steps">
+      <li><strong>Forms, visas and applications.</strong> Put the form’s cut-off date in “Age on” to get the age that will be printed on the day it is assessed, not today’s age. A child born on 1 September 2019 is exactly 7 years, 0 months and 0 days old on 1 September 2026.</li>
+      <li><strong>School and sports cut-offs.</strong> Many school systems and youth leagues sort children by their age on a fixed date (1 September, 31 December or 1 January, depending on the country). Enter that date once and read the exact age in years and months.</li>
+      <li><strong>Legal and financial milestones.</strong> An 18th or 21st birthday, or a retirement date, is fixed rather than today’s age: put the milestone date in “Age on” to see the age reached on that day, and use the birthday section for the next birthday and the age you will turn on it.</li>
+      <li><strong>History, genealogy and anniversaries.</strong> Set “Age on” to a past date to see how old someone was when an event happened, or use the total weeks and days to see how far apart two dates are.</li>
+      <li><strong>Just for fun.</strong> How many days, weeks or hours you have lived, and how many days are left until the next birthday.</li>
+    </ul>
+
+    <h2 id="milestones">How many days old is a milestone birthday?</h2>
+    <p>Days lived depend on how many 29 Februaries fall between birth and the birthday, so the calculator gives exact figures for whichever dates you enter. This table follows one person born on 19 December 1986 to each milestone birthday:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Birthday</th><th scope="col">Date</th><th scope="col">Total days</th><th scope="col">Total hours</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>18th</td><td>19 December 2004</td><td>6,575 days</td><td>157,800 hours</td></tr>
+          <tr><td>21st</td><td>19 December 2007</td><td>7,670 days</td><td>184,080 hours</td></tr>
+          <tr><td>30th</td><td>19 December 2016</td><td>10,958 days</td><td>262,992 hours</td></tr>
+          <tr><td>40th</td><td>19 December 2026</td><td>14,610 days</td><td>350,640 hours</td></tr>
+          <tr><td>50th</td><td>19 December 2036</td><td>18,263 days</td><td>438,312 hours</td></tr>
+          <tr><td>65th</td><td>19 December 2051</td><td>23,741 days</td><td>569,784 hours</td></tr>
+          <tr><td>80th</td><td>19 December 2066</td><td>29,220 days</td><td>701,280 hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Leap years make the count uneven: from birth on 19 December 1986 to the 18th birthday is 18 × 365 = 6,570 days plus five leap days (1988, 1992, 1996, 2000 and 2004) = 6,575 days, while the ten years from the 40th to the 50th birthday contain three leap days (2028, 2032 and 2036) and add 3,653 days. Enter your own date of birth above for your exact figures.</p>
+
+    <h2 id="leap-years">Leap years and 29 February birthdays</h2>
+    <p>A leap year adds a 29th day to February so the calendar stays in step with the seasons. A year is a leap year if it is divisible by 4 — except years divisible by 100, which are leap years only when they are also divisible by 400. So 2000 was a leap year, 2024 was a leap year, and 2100 will not be.</p>
+    <p>The calculator accepts 29 February as a date of birth and applies the usual convention for years that do not have one:</p>
+    <ul class="steps">
+      <li><strong>In a common year the birthday is treated as 28 February.</strong> Someone born on 29 February 2004 turns 23 on 28 February 2027 according to the calculator; on that date the card shows an exact age of 22 years, 11 months and 30 days.</li>
+      <li><strong>In a leap year the birthday returns to 29 February.</strong> On 29 February 2028 the same person is 24 years, 0 months and 0 days old, and the countdown says “Today”, turning 24.</li>
+      <li><strong>Days and weeks still count real dates.</strong> From 29 February 2004 to 28 February 2027 is 8,400 days (1,200 weeks) and 201,600 hours.</li>
+    </ul>
+
     <h2 id="faq">Frequently asked questions</h2>
     <details open>
       <summary>How is exact age calculated?</summary>
@@ -229,9 +326,40 @@
       <summary>Can I calculate age on a date that is not today?</summary>
       <p>Yes. Fill in the optional date field to see how old someone was, or will be, on that day — useful for forms, visa applications and school entry cut-offs.</p>
     </details>
+    <details>
+      <summary>How old am I in days, weeks or hours?</summary>
+      <p>Enter your date of birth and read the four total figures under the exact age. Someone born on 10 March 1990 is 13,426 days old on 12 December 2026 — 441 months, 1,918 weeks and 322,224 hours. The totals count real calendar days, so they include every leap day and differ from multiplying your age by 365.</p>
+    </details>
+    <details>
+      <summary>How many days until my next birthday?</summary>
+      <p>The birthday section shows the next birthday’s date, how many days away it is and the age you will turn — for 10 March 1990 measured on 12 December 2026 that is 10 March 2027, 88 days away, turning 37. If today is the birthday it says “Today”. A 29 February birthday falls on 28 February in common years and back on 29 February in leap years.</p>
+    </details>
+    <details>
+      <summary>What day of the week was I born on?</summary>
+      <p>The “Born on a” figure gives the weekday for your date of birth — 10 March 1990 was a Saturday. It is worked out from the calendar date itself, so it does not change with time zones or daylight saving.</p>
+    </details>
+    <details>
+      <summary>Does the calculator count leap days?</summary>
+      <p>Yes. Total days are counted from calendar date to calendar date, so every 29 February between birth and the measurement date adds one day. Between 10 March 1990 and 12 December 2026 there are nine leap days (1992, 1996, 2000, 2004, 2008, 2012, 2016, 2020 and 2024): 36 full years are 13,140 days plus those nine, and 10 March to 12 December 2026 adds another 277 days — 13,426 in all.</p>
+    </details>
+    <details>
+      <summary>How do I work out a child’s age for school entry or a form?</summary>
+      <p>Fill in the date of birth, then put the cut-off date the form names in “Age on (optional)”. A child born on 1 September 2019 is 7 years, 0 months and 0 days old on 1 September 2026. Leaving “Age on” empty measures the age as of today.</p>
+    </details>
+    <details>
+      <summary>Is my date of birth uploaded or saved?</summary>
+      <p>No. The age calculation runs in JavaScript inside your browser: the dates stay in the form fields, are never sent to a server and are not written to storage. Closing or reloading the page clears them. See the <a href="privacy.html">privacy page</a> for what the site does and does not collect.</p>
+    </details>
 
     <h2>More free tools</h2>
-    <p>Count words and characters with the <a href="words.html">Word &amp; Character Counter</a>, make a secure login with the <a href="password-generator.html">Password Generator</a>, price an AI workload with the <a href="ai-token-cost.html">AI API Token Cost Calculator</a>, or work out percentages, discounts, margins and tips with the <a href="./">money calculators</a>.</p>
+    <p>Every tool on QuickTools Lab is free and runs in your browser. These other tools and pages pair with the age calculator:</p>
+    <ul class="steps">
+      <li><a href="words.html">Word &amp; Character Counter</a> — words, characters, sentences, reading time and speaking time. Useful for timing a birthday speech or trimming a biography to a word limit.</li>
+      <li><a href="password-generator.html">Password Generator</a> — a strong random password made on your device with a strength meter in bits, for the online forms you fill in.</li>
+      <li><a href="ai-token-cost.html">AI API Token Cost Calculator</a> — what Claude, GPT and Gemini models charge per request, per day and per month at your token volume.</li>
+      <li><a href="./">Percentage, discount, margin &amp; tip calculators</a> — work out a percentage change, a sale price, a profit margin or a split bill.</li>
+      <li><a href="privacy.html">Privacy</a> — what the site does and does not collect, and how to opt out of visitor measurement.</li>
+    </ul>
   </section>
 </main>
 
